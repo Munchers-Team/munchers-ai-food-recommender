@@ -1,0 +1,67 @@
+{
+  "mood": [
+    "anxious",
+    "bored",
+    "excited",
+    "happy",
+    "romantic",
+    "sad",
+    "stressed",
+    "tired"
+  ],
+  "hunger_level": [
+    "full_meal",
+    "light",
+    "snack"
+  ],
+  "budget_tier": [
+    "budget",
+    "moderate",
+    "premium"
+  ],
+  "budget_preference": [
+    "high",
+    "low",
+    "medium",
+    "premium",
+    "very_low"
+  ],
+  "session_type": [
+    "daily",
+    "first_time",
+    "frequent",
+    "occasional",
+    "regular"
+  ],
+  "comfort_trigger": [
+    "anger",
+    "anxiety",
+    "boredom",
+    "celebration",
+    "occasion",
+    "sadness",
+    "social",
+    "stress"
+  ],
+  "category": [
+    "Beverages",
+    "Breads",
+    "Desserts",
+    "Indo-Chinese",
+    "North Indian",
+    "Starters"
+  ],
+  "meal_type": [
+    "Full Meal",
+    "Light Meal",
+    "Snack"
+  ],
+  "spice_level": [
+    "High",
+    "Low",
+    "Medium",
+    "Medium-High",
+    "Mild",
+    NaN
+  ]
+}

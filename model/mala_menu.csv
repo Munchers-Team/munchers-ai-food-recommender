@@ -1,0 +1,40 @@
+item_id,item_name,category,sub_category,meal_type,calories,price_inr,diet,spice_level,prep_min,mood_happy,mood_sad,mood_stressed,mood_tired,mood_excited,mood_anxious,mood_romantic,mood_bored,primary_mood
+1,Paneer Tikka Masala,North Indian,Curry,Full Meal,600,190,Veg,Medium,20,1,0,1,0,0,0,1,0,HAPPY/ROMANTIC
+2,Kadhai Paneer,North Indian,Curry,Full Meal,550,190,Veg,Medium-High,18,1,0,0,0,1,0,0,0,HAPPY/EXCITED
+3,Paneer Lababdar,North Indian,Curry,Full Meal,650,210,Veg,Mild,22,0,1,1,0,0,1,1,0,SAD/ROMANTIC
+4,Paneer Butter Masala,North Indian,Curry,Full Meal,700,200,Veg,Mild,20,0,1,1,0,0,1,1,0,SAD/STRESSED
+5,Shahi Paneer,North Indian,Curry,Full Meal,650,190,Veg,Mild,22,0,1,0,0,0,0,1,0,ROMANTIC
+6,Palak Paneer,North Indian,Curry,Full Meal,400,190,Veg,Mild,18,0,0,0,1,0,1,0,0,TIRED/ANXIOUS
+7,Dal Makhani,North Indian,Dal,Full Meal,500,170,Veg,Mild,25,0,1,1,0,0,1,0,0,SAD/STRESSED
+8,Dal Tadka,North Indian,Dal,Full Meal,350,150,Veg,Medium,15,0,0,0,1,0,1,0,0,TIRED/ANXIOUS
+9,Rajma Masala,North Indian,Curry,Full Meal,450,160,Veg,Medium,20,0,1,1,0,0,0,0,1,SAD/BORED
+10,Chana Masala,North Indian,Curry,Full Meal,400,170,Veg,Medium-High,18,0,0,1,1,0,1,0,0,STRESSED/TIRED
+11,Mix Veg,North Indian,Curry,Full Meal,300,160,Veg,Medium,15,0,0,0,1,0,1,0,0,TIRED/ANXIOUS
+12,Veg Kolhapuri,North Indian,Curry,Full Meal,450,180,Veg,High,20,1,0,0,0,1,0,0,0,HAPPY/EXCITED
+13,Kadai Vegetable,North Indian,Curry,Full Meal,350,170,Veg,Medium,16,0,0,0,1,0,0,0,0,TIRED
+14,Navratan Korma,North Indian,Curry,Full Meal,500,200,Veg,Mild,22,0,1,0,0,0,0,1,0,SAD/ROMANTIC
+15,Butter Roti,Breads,Roti,Light Meal,150,20,Veg,None,5,0,1,1,0,0,1,1,0,SAD/STRESSED
+16,Plain Naan,Breads,Naan,Light Meal,200,40,Veg,None,8,0,1,0,0,0,1,1,0,SAD/ROMANTIC
+17,Butter Naan,Breads,Naan,Light Meal,250,50,Veg,None,8,0,1,1,0,0,0,1,0,SAD/STRESSED
+18,Garlic Naan,Breads,Naan,Light Meal,280,60,Veg,Low,10,1,0,0,0,1,0,0,1,HAPPY/BORED
+19,Paneer Tikka,Starters,Tikka,Snack,350,200,Veg,Medium,15,1,0,0,0,1,0,1,0,HAPPY/EXCITED
+20,Achari Paneer Tikka,Starters,Tikka,Snack,370,220,Veg,Medium-High,15,1,0,0,0,1,0,0,0,HAPPY/EXCITED
+21,Mushroom Tikka,Starters,Tikka,Snack,300,180,Veg,Medium,12,1,0,0,1,0,1,0,0,HAPPY/TIRED
+22,Veg Seekh Kabab,Starters,Kabab,Snack,320,180,Veg,Medium,14,1,0,0,0,1,0,0,0,HAPPY/EXCITED
+23,Veg Momos,Indo-Chinese,Momos,Snack,250,90,Veg,Low,10,0,1,0,1,0,1,0,0,SAD/TIRED
+24,Fried Momos,Indo-Chinese,Momos,Snack,350,120,Veg,Low,12,1,0,0,0,1,0,0,1,HAPPY/BORED
+25,Spring Roll,Indo-Chinese,Snack,Snack,300,110,Veg,Low,10,1,0,0,0,1,0,0,1,HAPPY/BORED
+26,Veg Noodles,Indo-Chinese,Noodles,Full Meal,400,120,Veg,Medium,12,1,0,1,0,0,0,0,1,HAPPY/BORED
+27,Hakka Noodles,Indo-Chinese,Noodles,Full Meal,450,130,Veg,Medium-High,12,1,0,1,0,0,0,0,1,HAPPY/STRESSED
+28,Schezwan Noodles,Indo-Chinese,Noodles,Full Meal,500,140,Veg,High,12,1,0,1,0,1,0,0,0,HAPPY/EXCITED
+29,Veg Fried Rice,Indo-Chinese,Rice,Full Meal,450,130,Veg,Low,10,1,0,0,0,0,0,0,1,HAPPY/BORED
+30,Chilli Garlic Fried Rice,Indo-Chinese,Rice,Full Meal,480,140,Veg,High,12,1,0,1,0,1,0,0,0,HAPPY/EXCITED
+31,Chilli Paneer,Indo-Chinese,Paneer,Full Meal,500,180,Veg,High,15,1,0,1,0,1,0,0,0,HAPPY/STRESSED
+32,Chilli Mushroom,Indo-Chinese,Mushroom,Full Meal,450,160,Veg,High,14,1,0,0,0,1,0,0,0,HAPPY/EXCITED
+33,Manchurian Dry,Indo-Chinese,Manchurian,Snack,400,150,Veg,Medium-High,14,1,0,1,0,1,0,0,1,HAPPY/BORED
+34,Manchurian Gravy,Indo-Chinese,Manchurian,Full Meal,500,160,Veg,Medium,16,0,1,1,0,0,0,0,1,SAD/BORED
+35,Honey Chilli Potato,Indo-Chinese,Snack,Snack,450,120,Veg,Medium-High,12,1,0,0,0,1,0,0,1,HAPPY/BORED
+36,French Fries,Indo-Chinese,Snack,Snack,350,100,Veg,None,8,1,1,1,0,1,1,0,1,STRESSED/SAD
+37,Chocolate Brownie,Desserts,Brownie,Snack,300,90,Veg,None,5,1,1,1,0,1,1,1,0,SAD/ROMANTIC
+38,Lemon Soda,Beverages,Soda,Light Meal,120,60,Veg,None,2,1,0,0,1,0,1,0,0,HAPPY/TIRED
+39,Cold Drink,Beverages,Soda,Light Meal,150,50,Veg,None,1,1,0,0,0,1,0,0,1,HAPPY/BORED

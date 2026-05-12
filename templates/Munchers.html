@@ -1,0 +1,3239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>Munchers — Mala Akbari</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ════════════════════════════════════════
+   MOOD THEMES — Vibrant Glassmorphism
+════════════════════════════════════════ */
+      :root {
+        --bg: #13092a;
+        --surface: rgba(255, 255, 255, 0.06);
+        --card: rgba(255, 255, 255, 0.08);
+        --border: rgba(255, 255, 255, 0.13);
+        --accent: #c77dff;
+        --accent2: #e0aaff;
+        --text: #f0eeff;
+        --muted: #9985c0;
+        --green: #56cfaa;
+        --red: #ff6b6b;
+        --orb1: #7b2fff;
+        --orb2: #ff6ec7;
+        --orb3: #00d4ff;
+        --glow: rgba(199, 125, 255, 0.28);
+        --r: 16px;
+      }
+      body.mood-happy {
+        --bg: #1a0f00;
+        --accent: #ffbe0b;
+        --accent2: #ffd60a;
+        --orb1: #ff9f1c;
+        --orb2: #ffbe0b;
+        --orb3: #fb5607;
+        --glow: rgba(255, 190, 11, 0.28);
+        --muted: #b8903a;
+      }
+      body.mood-sad {
+        --bg: #060c1e;
+        --accent: #74b3ff;
+        --accent2: #a0ccff;
+        --orb1: #1e6fff;
+        --orb2: #5a9fff;
+        --orb3: #003494;
+        --glow: rgba(116, 179, 255, 0.28);
+        --muted: #607faa;
+      }
+      body.mood-stressed {
+        --bg: #1a0505;
+        --accent: #ff6b6b;
+        --accent2: #ff9a9a;
+        --orb1: #ff2244;
+        --orb2: #ff6b6b;
+        --orb3: #cc0022;
+        --glow: rgba(255, 107, 107, 0.28);
+        --muted: #aa5555;
+      }
+      body.mood-tired {
+        --bg: #061510;
+        --accent: #43e97b;
+        --accent2: #38f9d7;
+        --orb1: #11998e;
+        --orb2: #38ef7d;
+        --orb3: #00b894;
+        --glow: rgba(67, 233, 123, 0.28);
+        --muted: #4a9a72;
+      }
+      body.mood-excited {
+        --bg: #180a00;
+        --accent: #ff7c43;
+        --accent2: #ff9f6b;
+        --orb1: #f9521e;
+        --orb2: #ff7c43;
+        --orb3: #e63900;
+        --glow: rgba(255, 124, 67, 0.28);
+        --muted: #aa6030;
+      }
+      body.mood-anxious {
+        --bg: #0e0a1e;
+        --accent: #b28dff;
+        --accent2: #d4bbff;
+        --orb1: #7b5ea7;
+        --orb2: #b28dff;
+        --orb3: #5e35b1;
+        --glow: rgba(178, 141, 255, 0.28);
+        --muted: #8870bb;
+      }
+      body.mood-romantic {
+        --bg: #180510;
+        --accent: #ff6eb4;
+        --accent2: #ffa0cc;
+        --orb1: #f72585;
+        --orb2: #ff6eb4;
+        --orb3: #b5179e;
+        --glow: rgba(255, 110, 180, 0.28);
+        --muted: #aa4070;
+      }
+      body.mood-bored {
+        --bg: #121212;
+        --accent: #adb5bd;
+        --accent2: #ced4da;
+        --orb1: #6c757d;
+        --orb2: #adb5bd;
+        --orb3: #495057;
+        --glow: rgba(173, 181, 189, 0.22);
+        --muted: #777;
+      }
+
+      /* ════════════════════════════════════════
+   BASE
+════════════════════════════════════════ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: "Outfit", sans-serif;
+        color: var(--text);
+        transition: background 0.9s ease;
+      }
+
+      /* grid overlay */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+          );
+        background-size: 40px 40px;
+      }
+
+      /* orbs — bigger, more vibrant */
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+        filter: blur(100px);
+        transition: background 1s ease;
+      }
+      .orb1 {
+        width: 420px;
+        height: 420px;
+        background: var(--orb1);
+        top: -150px;
+        right: -100px;
+        opacity: 0.22;
+        animation: o1 11s ease-in-out infinite alternate;
+      }
+      .orb2 {
+        width: 320px;
+        height: 320px;
+        background: var(--orb2);
+        bottom: -100px;
+        left: -80px;
+        opacity: 0.2;
+        animation: o2 14s ease-in-out infinite alternate;
+      }
+      .orb3 {
+        width: 200px;
+        height: 200px;
+        background: var(--orb3);
+        top: 40%;
+        left: 50%;
+        opacity: 0.18;
+        animation: o3 9s ease-in-out infinite alternate;
+      }
+      @keyframes o1 {
+        to {
+          transform: translate(50px, 60px) scale(1.15);
+        }
+      }
+      @keyframes o2 {
+        to {
+          transform: translate(-40px, -50px) scale(1.18);
+        }
+      }
+      @keyframes o3 {
+        to {
+          transform: translate(30px, -40px) scale(0.85);
+        }
+      }
+
+      /* ════════════════════════════════════════
+   SCREENS
+════════════════════════════════════════ */
+      .screen {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(100%);
+        transition:
+          opacity 0.45s ease,
+          transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow: hidden;
+      }
+      .screen.active {
+        opacity: 1;
+        pointer-events: all;
+        transform: translateX(0);
+      }
+      .screen.exit {
+        opacity: 0;
+        transform: translateX(-60px);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      /* ════════════════════════════════════════
+   HEADER
+════════════════════════════════════════ */
+      .hdr {
+        position: relative;
+        z-index: 10;
+        padding: 40px 24px 0;
+        flex-shrink: 0;
+        text-align: center;
+      }
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        color: var(--accent);
+        letter-spacing: 0.08em;
+        transition: color 0.8s;
+      }
+      .logo-dot {
+        color: var(--text);
+      }
+      .logo-sub {
+        font-size: 0.65rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 4px;
+        display: block;
+      }
+
+      /* ════════════════════════════════════════
+   SCREEN 1 — MOOD WHEEL
+════════════════════════════════════════ */
+      #s-mood {
+        background: transparent;
+      }
+
+      .mood-intro {
+        position: relative;
+        z-index: 5;
+        padding: 8px 24px 0;
+        flex-shrink: 0;
+        text-align: center;
+      }
+      .mood-intro h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        font-weight: 400;
+        color: var(--text);
+        line-height: 1.25;
+        letter-spacing: 0.02em;
+      }
+      .mood-intro h2 em {
+        color: var(--accent);
+        font-style: italic;
+        transition: color 0.8s;
+      }
+      .mood-intro p {
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-top: 4px;
+        font-weight: 300;
+        letter-spacing: 0.05em;
+      }
+
+      /* Wheel container */
+      .wheel-area {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 5;
+        overflow: hidden;
+        touch-action: none;
+      }
+
+      .wheel-wrap {
+        position: relative;
+        width: 340px;
+        height: 340px;
+        flex-shrink: 0;
+      }
+
+      /* Ring */
+      .wheel-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        transition: transform 0.05s linear;
+        cursor: grab;
+      }
+      .wheel-ring:active {
+        cursor: grabbing;
+      }
+
+      /* Center disc */
+      .wheel-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 20;
+        pointer-events: none;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.08),
+          0 8px 32px rgba(0, 0, 0, 0.4),
+          0 0 40px var(--glow);
+        transition: box-shadow 0.8s;
+      }
+      .center-emoji {
+        font-size: 2.6rem;
+        display: block;
+        transition: all 0.35s cubic-bezier(0.34, 1.5, 0.64, 1);
+        transform-origin: center;
+      }
+      .center-label {
+        font-size: 0.5rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 1px;
+        font-weight: 500;
+      }
+
+      /* center emoji pop-out animation */
+      .center-emoji.pop {
+        animation: pop 0.55s cubic-bezier(0.34, 1.6, 0.64, 1) forwards;
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(0.6) translateY(4px);
+          opacity: 0.4;
+        }
+        60% {
+          transform: scale(1.35) translateY(-6px);
+        }
+        100% {
+          transform: scale(1) translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* Mood node */
+      .mood-node {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        cursor: pointer;
+        transform-origin: 0 0;
+        transition: opacity 0.3s;
+      }
+      .node-bubble {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1.5px solid rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.7rem;
+        transition: all 0.3s;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      }
+      .node-label {
+        font-size: 0.5rem;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .mood-node.active .node-bubble {
+        border-color: var(--accent);
+        background: rgba(255, 255, 255, 0.16);
+        box-shadow:
+          0 0 0 2px var(--accent),
+          0 8px 28px var(--glow);
+        transform: scale(1.14);
+      }
+      .mood-node.active .node-label {
+        color: var(--accent);
+      }
+
+      /* pointer / indicator */
+      .wheel-pointer {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        margin-left: -1px;
+        width: 2px;
+        height: 50%;
+        background: linear-gradient(
+          to bottom,
+          var(--accent) 0%,
+          transparent 100%
+        );
+        transform-origin: bottom center;
+        transform: rotate(-90deg) translateY(-1px);
+        opacity: 0;
+        z-index: 15;
+        pointer-events: none;
+        border-radius: 1px;
+      }
+
+      /* tap hint */
+      .wheel-hint {
+        position: relative;
+        z-index: 5;
+        text-align: center;
+        padding: 0 0 20px;
+        font-size: 0.68rem;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-shrink: 0;
+        opacity: 0.6;
+      }
+      .wheel-hint::before,
+      .wheel-hint::after {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: var(--muted);
+        opacity: 0.4;
+      }
+
+      /* ════════════════════════════════════════
+   SCREEN 2 — QUIZ
+════════════════════════════════════════ */
+      #s-quiz {
+        background: transparent;
+      }
+
+      .q-dots {
+        display: flex;
+        gap: 5px;
+        padding: 16px 24px 0;
+        position: relative;
+        z-index: 5;
+      }
+      .qdot {
+        width: 5px;
+        height: 5px;
+        border-radius: 3px;
+        background: var(--card);
+        transition: all 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+      }
+      .qdot.done {
+        background: var(--accent);
+        width: 14px;
+      }
+      .qdot.cur {
+        background: var(--accent2);
+        width: 8px;
+      }
+
+      .quiz-scroll {
+        flex: 1;
+        overflow: hidden;
+        position: relative;
+        z-index: 5;
+        padding: 16px 24px 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .quiz-q {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        animation: qin 0.4s cubic-bezier(0.34, 1.1, 0.64, 1) both;
+      }
+      .quiz-q.vis {
+        display: flex;
+      }
+      .quiz-q.out {
+        animation: qout 0.28s ease both;
+      }
+      @keyframes qin {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes qout {
+        from {
+          opacity: 1;
+          transform: none;
+        }
+        to {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+      }
+
+      .q-label {
+        font-size: 0.62rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 500;
+        transition: color 0.8s;
+      }
+      .q-text {
+        font-family: "Playfair Display", serif;
+        font-size: 2.4rem;
+        font-weight: 400;
+        color: var(--text);
+        line-height: 1.25;
+      }
+      .q-text em {
+        font-style: italic;
+        color: var(--accent);
+        transition: color 0.8s;
+      }
+
+      .q-opts {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin-top: 4px;
+      }
+      .q-opt {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        padding: 13px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        transition: all 0.22s;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .q-opt::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--accent);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .q-opt:active::before {
+        opacity: 0.06;
+      }
+      .q-opt.chosen {
+        border-color: var(--accent);
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 0 20px var(--glow);
+      }
+      .q-opt.chosen::after {
+        content: "✓";
+        position: absolute;
+        right: 14px;
+        font-size: 0.75rem;
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .opt-icon {
+        font-size: 1.3rem;
+        width: 34px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+      .opt-body {
+        flex: 1;
+      }
+      .opt-title {
+        font-size: 1.4rem;
+        font-weight: 500;
+        color: var(--text);
+      }
+      .opt-sub {
+        font-size: 1.1rem;
+        color: var(--muted);
+        margin-top: 1px;
+        font-weight: 300;
+      }
+
+      /* budget */
+      .bud-row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .bud-wrap {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        backdrop-filter: blur(12px);
+      }
+      .bud-sym {
+        padding: 13px 16px;
+        font-size: 1rem;
+        color: var(--accent);
+        background: rgba(255, 255, 255, 0.05);
+        border-right: 1px solid var(--border);
+        font-weight: 600;
+        transition: color 0.8s;
+      }
+      .bud-input {
+        flex: 1;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.9rem;
+        color: var(--text);
+        padding: 13px 14px;
+      }
+      .bud-input::placeholder {
+        color: var(--muted);
+      }
+      .bud-confirm {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, var(--accent), var(--orb2));
+        border: none;
+        border-radius: var(--r);
+        color: #fff;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        letter-spacing: 0.03em;
+        box-shadow: 0 6px 24px var(--glow);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s,
+          background 0.8s;
+      }
+      .bud-confirm:active {
+        transform: scale(0.97);
+      }
+      .skip-link {
+        margin-top: 2px;
+        font-size: 0.72rem;
+        color: var(--muted);
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        align-self: flex-start;
+      }
+      .skip-link:hover {
+        color: var(--accent);
+      }
+
+      .back-swipe-hint {
+        text-align: center;
+        font-size: 0.62rem;
+        color: var(--muted);
+        padding: 10px;
+        opacity: 0.45;
+        position: relative;
+        z-index: 5;
+        flex-shrink: 0;
+      }
+
+      /* ════════════════════════════════════════
+   SCREEN 3 — LOADING
+════════════════════════════════════════ */
+      #s-loading {
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+      }
+      .load-wrap {
+        text-align: center;
+        position: relative;
+        z-index: 5;
+      }
+      .load-emoji {
+        font-size: 3.8rem;
+        display: block;
+        animation: loadBounce 1.3s ease-in-out infinite;
+      }
+      @keyframes loadBounce {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-4deg);
+        }
+        50% {
+          transform: translateY(-14px) rotate(4deg);
+        }
+      }
+      .load-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.55rem;
+        color: var(--text);
+        margin: 16px 0 4px;
+      }
+      .load-sub {
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+      .load-dots {
+        margin-top: 18px;
+      }
+      .load-dots span {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        margin: 0 3px;
+        opacity: 0.3;
+        animation: ldd 1.2s ease-in-out infinite;
+        transition: background 0.8s;
+      }
+      .load-dots span:nth-child(2) {
+        animation-delay: 0.18s;
+      }
+      .load-dots span:nth-child(3) {
+        animation-delay: 0.36s;
+      }
+      @keyframes ldd {
+        0%,
+        80%,
+        100% {
+          opacity: 0.3;
+          transform: scale(0.75);
+        }
+        40% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* ════════════════════════════════════════
+   SCREEN 4 — RESULTS
+════════════════════════════════════════ */
+      #s-results {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        background: transparent;
+      }
+      #s-results::-webkit-scrollbar {
+        display: none;
+      }
+
+      .res-hdr {
+        padding: 60px 24px 16px;
+        position: relative;
+        z-index: 5;
+        text-align: center;
+      }
+      .res-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        padding: 5px 14px;
+        margin-bottom: 12px;
+        font-size: 0.68rem;
+        color: var(--accent);
+        letter-spacing: 0.08em;
+        font-weight: 500;
+        transition: color 0.8s;
+      }
+      .res-title {
+        font-family: "Playfair Display", serif;
+        font-size: 2.8rem;
+        font-weight: 400;
+        color: var(--text);
+        line-height: 1.2;
+        letter-spacing: 0.02em;
+      }
+      .res-title em {
+        color: var(--accent);
+        font-style: italic;
+        transition: color 0.8s;
+      }
+      .res-why {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-top: 6px;
+        line-height: 1.55;
+        font-weight: 300;
+      }
+
+      /* rec cards */
+      .rec-wrap {
+        padding: 0 16px;
+        position: relative;
+        z-index: 5;
+      }
+      .rec-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        margin-bottom: 12px;
+        overflow: hidden;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        opacity: 0;
+        transform: translateX(50px);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s cubic-bezier(0.34, 1.1, 0.64, 1),
+          border-color 0.8s;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+      }
+      .rec-card.in {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .rc-top {
+        padding: 16px 16px 12px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .rc-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        background: var(--surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        flex-shrink: 0;
+      }
+      .rc-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .rc-rank {
+        font-size: 0.58rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 2px;
+        transition: color 0.8s;
+      }
+      .rc-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        font-weight: 400;
+        color: var(--text);
+      }
+      .rc-cat {
+        font-size: 0.65rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-top: 1px;
+      }
+      .rc-pills {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 7px;
+      }
+      .pill {
+        background: var(--surface);
+        border-radius: 20px;
+        padding: 2px 9px;
+        font-size: 0.62rem;
+        color: var(--muted);
+      }
+      .match-badge {
+        align-self: flex-start;
+        background: rgba(90, 184, 138, 0.12);
+        border: 1px solid rgba(90, 184, 138, 0.25);
+        border-radius: 20px;
+        padding: 3px 10px;
+        font-size: 0.65rem;
+        color: var(--green);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .rc-bot {
+        padding: 11px 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .rc-why {
+        flex: 1;
+        font-size: 0.7rem;
+        color: var(--muted);
+        font-style: italic;
+        line-height: 1.45;
+      }
+      .qty {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        background: var(--surface);
+        border-radius: 30px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .qty-btn {
+        width: 30px;
+        height: 30px;
+        border: none;
+        background: transparent;
+        color: var(--accent);
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        transition: background 0.15s;
+      }
+      .qty-btn:active {
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .qty-n {
+        min-width: 24px;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--text);
+        user-select: none;
+      }
+
+      /* combo */
+      .combo-wrap {
+        margin: 0 16px 12px;
+        background: var(--surface);
+        border-radius: 0 0 16px 16px;
+        border: 1px solid var(--border);
+        border-top: none;
+        padding: 0 14px 12px;
+      }
+      .combo-lbl {
+        font-size: 0.58rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        padding: 10px 0 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: color 0.8s;
+      }
+      .combo-lbl::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .combo-scroll {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+      .combo-scroll::-webkit-scrollbar {
+        display: none;
+      }
+      .combo-chip {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .combo-chip.added {
+        border-color: var(--green);
+      }
+      .cc-emoji {
+        font-size: 1.2rem;
+      }
+      .cc-name {
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .cc-price {
+        font-size: 0.62rem;
+        color: var(--muted);
+      }
+      .cc-add {
+        font-size: 0.7rem;
+        color: var(--accent);
+        margin-left: 2px;
+        transition: color 0.8s;
+      }
+      .combo-chip.added .cc-add {
+        color: var(--green);
+      }
+
+      /* section header */
+      .sec-hdr {
+        padding: 24px 24px 10px;
+        position: relative;
+        z-index: 5;
+        text-align: center;
+      }
+      .sec-hdr h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 400;
+        color: var(--text);
+        letter-spacing: 0.02em;
+      }
+      .sec-hdr p {
+        font-size: 0.7rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .menu-filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px 16px 20px;
+        z-index: 30;
+        position: relative;
+      }
+      .mf {
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 30px;
+        padding: 8px 18px;
+        flex-shrink: 0;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.2s;
+        backdrop-filter: blur(10px);
+      }
+      .mf.on {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+        font-weight: 600;
+        box-shadow: 0 0 16px var(--glow);
+      }
+
+      /* menu rows */
+      .menu-list {
+        padding: 0 16px 100px;
+        position: relative;
+        z-index: 5;
+      }
+      .menu-row {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 14px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition:
+          border-color 0.8s,
+          background 0.8s;
+      }
+      .mr-emoji {
+        font-size: 1.7rem;
+        width: 38px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+      .mr-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .mr-name {
+        font-size: 1.3rem;
+        font-weight: 500;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mr-sub {
+        font-size: 0.65rem;
+        color: var(--muted);
+        margin-top: 1px;
+      }
+      .mr-price {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--accent);
+        flex-shrink: 0;
+        margin-right: 6px;
+        transition: color 0.8s;
+      }
+
+      /* ════════════════════════════════════════
+   ORDER CTA
+════════════════════════════════════════ */
+      #order-cta {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        padding: 12px 16px 28px;
+        background: linear-gradient(to top, var(--bg) 65%, transparent);
+        transform: translateY(100%);
+        transition: transform 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+        pointer-events: none;
+      }
+      #order-cta.show {
+        transform: translateY(0);
+        pointer-events: all;
+      }
+      .cta-btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--accent) 0%, var(--orb2) 100%);
+        color: #fff;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 8px 28px var(--glow);
+        transition:
+          transform 0.15s,
+          background 0.8s,
+          box-shadow 0.8s;
+        letter-spacing: 0.03em;
+      }
+      .cta-btn:active {
+        transform: scale(0.98);
+      }
+      .cta-badge {
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 20px;
+        padding: 1px 9px;
+        font-size: 0.72rem;
+        color: #fff;
+        font-weight: 700;
+      }
+
+      /* ════════════════════════════════════════
+   SCREEN 5 — ORDER
+════════════════════════════════════════ */
+      #s-order {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        background: transparent;
+      }
+      #s-order::-webkit-scrollbar {
+        display: none;
+      }
+
+      .ord-hdr {
+        padding: 60px 24px 16px;
+        position: relative;
+        z-index: 5;
+        text-align: center;
+      }
+      .ord-mood {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        padding: 4px 12px;
+        margin-bottom: 10px;
+        font-size: 0.65rem;
+        color: var(--accent);
+        transition: color 0.8s;
+      }
+      .ord-title {
+        font-family: "Playfair Display", serif;
+        font-size: 2.8rem;
+        font-weight: 400;
+        color: var(--text);
+        letter-spacing: 0.02em;
+      }
+      .ord-title em {
+        color: var(--accent);
+        font-style: italic;
+        transition: color 0.8s;
+      }
+
+      .ord-items {
+        padding: 0 16px;
+        position: relative;
+        z-index: 5;
+      }
+      .ord-item {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 14px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: fadeUp 0.3s ease forwards;
+        opacity: 0;
+        transition:
+          border-color 0.8s,
+          background 0.8s;
+      }
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
+      .oi-emoji {
+        font-size: 1.6rem;
+        width: 36px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+      .oi-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .oi-name {
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--text);
+      }
+      .oi-sub {
+        font-size: 0.65rem;
+        color: var(--muted);
+        margin-top: 1px;
+      }
+      .oi-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
+      }
+      .oi-price {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--accent);
+        transition: color 0.8s;
+      }
+      .rm-btn {
+        font-size: 0.6rem;
+        color: var(--red);
+        background: rgba(217, 92, 74, 0.1);
+        border: none;
+        border-radius: 20px;
+        padding: 2px 9px;
+        cursor: pointer;
+        font-family: "Outfit", sans-serif;
+      }
+
+      .ord-sep {
+        margin: 16px 16px 0;
+        border: none;
+        border-top: 1px dashed var(--border);
+      }
+      .ord-totals {
+        padding: 14px 24px 0;
+        position: relative;
+        z-index: 5;
+      }
+      .tot-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        align-items: center;
+      }
+      .tot-lbl {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .tot-val {
+        font-size: 0.75rem;
+        color: var(--text);
+        font-weight: 500;
+      }
+      .tot-grand {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        color: var(--accent);
+        transition: color 0.8s;
+      }
+
+      .ord-btns {
+        padding: 16px 16px 60px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        position: relative;
+        z-index: 5;
+      }
+      .btn-place {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, var(--accent), var(--orb2));
+        border: none;
+        border-radius: 14px;
+        color: #fff;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 6px 24px var(--glow);
+        transition:
+          transform 0.15s,
+          background 0.8s;
+      }
+      .btn-place:active {
+        transform: scale(0.98);
+      }
+      .btn-back {
+        width: 100%;
+        padding: 13px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        color: var(--muted);
+        font-family: "Outfit", sans-serif;
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        backdrop-filter: blur(8px);
+      }
+      .btn-back:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .ord-empty {
+        text-align: center;
+        padding: 48px 24px;
+        position: relative;
+        z-index: 5;
+      }
+      .ord-empty-emoji {
+        font-size: 3rem;
+        display: block;
+        opacity: 0.4;
+      }
+      .ord-empty p {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-top: 10px;
+        line-height: 1.6;
+      }
+
+      /* ════════════════════════════════════════
+   SUCCESS MODAL
+════════════════════════════════════════ */
+      .modal-bg {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(10px);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .modal-bg.show {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .modal {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 32px 26px;
+        text-align: center;
+        max-width: 300px;
+        width: 90%;
+        transform: scale(0.88);
+        transition:
+          transform 0.35s cubic-bezier(0.34, 1.3, 0.64, 1),
+          background 0.8s;
+      }
+      .modal-bg.show .modal {
+        transform: scale(1);
+      }
+      .modal-icon {
+        font-size: 3.2rem;
+        display: block;
+        margin-bottom: 14px;
+      }
+      .modal-title {
+        font-family: "Playfair Display", serif;
+        font-size: 2.4rem;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .modal-sub {
+        font-size: 0.75rem;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .modal-btn {
+        margin-top: 20px;
+        width: 100%;
+        padding: 13px;
+        background: linear-gradient(135deg, var(--accent), var(--orb2));
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.8s;
+      }
+
+      /* toast */
+      .toast {
+        position: fixed;
+        bottom: 96px;
+        left: 50%;
+        transform: translateX(-50%) translateY(12px);
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 9px 20px;
+        border-radius: 30px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+        z-index: 200;
+        opacity: 0;
+        transition: all 0.3s;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* ═══ Quick toggles ═══ */
+      .quick-toggles { display:flex; gap:10px; margin-top:12px; }
+      .qtoggle { flex:1; background:var(--card); border:1px solid var(--border); border-radius:var(--r); padding:12px; text-align:center; cursor:pointer; transition:all .22s; backdrop-filter:blur(12px); }
+      .qtoggle.on { border-color:var(--accent); background:rgba(255,255,255,.12); box-shadow:0 0 16px var(--glow); }
+      .qtoggle .qt-icon { font-size:1.3rem; display:block; }
+      .qtoggle .qt-label { font-size:.62rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:3px; }
+      .qtoggle.on .qt-label { color:var(--accent); }
+      .party-wrap { display:flex; align-items:center; gap:10px; margin-top:10px; }
+      .party-label { font-size:.72rem; color:var(--muted); flex-shrink:0; }
+      .party-btns { display:flex; gap:6px; }
+      .party-btn { width:36px; height:36px; border-radius:50%; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:.82rem; font-weight:500; cursor:pointer; transition:all .2s; display:flex; align-items:center; justify-content:center; font-family:'Outfit',sans-serif; }
+      .party-btn.on { border-color:var(--accent); background:var(--accent); color:#fff; box-shadow:0 0 12px var(--glow); }
+
+      /* ═══ Allergen & insight pills ═══ */
+      .allergen-pills { display:flex; gap:4px; flex-wrap:wrap; margin-top:5px; }
+      .apill { background:rgba(255,107,107,.1); border:1px solid rgba(255,107,107,.25); border-radius:12px; padding:1px 7px; font-size:.52rem; color:var(--red); text-transform:uppercase; letter-spacing:.06em; }
+      .insight-text { font-size:.62rem; color:var(--accent); margin-top:4px; font-style:italic; opacity:.85; line-height:1.4; transition:color .8s; }
+      .time-badge { display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:20px; padding:3px 10px; font-size:.6rem; color:var(--muted); margin-left:6px; }
+    </style>
+  </head>
+  <body>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <!-- ══════════ S1: MOOD ══════════ -->
+    <div class="screen active" id="s-mood">
+      <div class="hdr">
+        <div class="logo">Mala<span class="logo-dot">.</span>Bites</div>
+        <div class="logo-sub">powered by Munchers</div>
+      </div>
+      <div class="mood-intro">
+        <h2>How are you <em>feeling?</em></h2>
+        <p>Tap an emoji to choose</p>
+      </div>
+      <div class="wheel-area" id="wheelArea">
+        <div class="wheel-wrap" id="wheelWrap">
+          <div class="wheel-ring" id="wheelRing"></div>
+          <div class="wheel-pointer"></div>
+          <div class="wheel-center" id="wheelCenter">
+            <span class="center-emoji" id="centerEmoji">✨</span>
+            <span class="center-label" id="centerLabel">tap to pick</span>
+          </div>
+        </div>
+      </div>
+      <div class="wheel-hint">drag or tap to choose</div>
+    </div>
+
+    <!-- ══════════ S2: QUIZ ══════════ -->
+    <div class="screen" id="s-quiz">
+      <div class="hdr">
+        <div class="logo">Mala<span class="logo-dot">.</span>Bites</div>
+      </div>
+      <div class="q-dots" id="qdots">
+        <div class="qdot cur" id="qd0"></div>
+        <div class="qdot" id="qd1"></div>
+        <div class="qdot" id="qd2"></div>
+      </div>
+      <div class="quiz-scroll" id="quizScroll">
+        <!-- Q0 -->
+        <div class="quiz-q vis" id="qq0">
+          <div class="q-label">Question 1 of 3</div>
+          <div class="q-text">How <em>hungry</em> are you?</div>
+          <div class="q-opts">
+            <div
+              class="q-opt"
+              data-g="hunger"
+              data-v="Snack"
+              onclick="pickQ(this)"
+            >
+              <span class="opt-icon">🍟</span>
+              <div class="opt-body">
+                <div class="opt-title">Just a snack</div>
+                <div class="opt-sub">Small bites, light cravings</div>
+              </div>
+            </div>
+            <div
+              class="q-opt"
+              data-g="hunger"
+              data-v="Light Meal"
+              onclick="pickQ(this)"
+            >
+              <span class="opt-icon">🥗</span>
+              <div class="opt-body">
+                <div class="opt-title">Light meal</div>
+                <div class="opt-sub">Something moderate</div>
+              </div>
+            </div>
+            <div
+              class="q-opt"
+              data-g="hunger"
+              data-v="Full Meal"
+              onclick="pickQ(this)"
+            >
+              <span class="opt-icon">🍽️</span>
+              <div class="opt-body">
+                <div class="opt-title">Full meal</div>
+                <div class="opt-sub">Seriously hungry</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Q1 -->
+        <div class="quiz-q" id="qq1">
+          <div class="q-label">Question 2 of 3</div>
+          <div class="q-text">Spice <em>preference?</em></div>
+          <div class="q-opts">
+            <div
+              class="q-opt"
+              data-g="spice"
+              data-v="mild"
+              onclick="pickQ(this)"
+            >
+              <span class="opt-icon">😌</span>
+              <div class="opt-body">
+                <div class="opt-title">Mild & gentle</div>
+                <div class="opt-sub">Easy on the spice</div>
+              </div>
+            </div>
+            <div
+              class="q-opt"
+              data-g="spice"
+              data-v="medium"
+              onclick="pickQ(this)"
+            >
+              <span class="opt-icon">🌶️</span>
+              <div class="opt-body">
+                <div class="opt-title">Medium kick</div>
+                <div class="opt-sub">Just the right heat</div>
+              </div>
+            </div>
+            <div
+              class="q-opt"
+              data-g="spice"
+              data-v="high"
+              onclick="pickQ(this)"
+            >
+              <span class="opt-icon">🔥</span>
+              <div class="opt-body">
+                <div class="opt-title">Extra spicy</div>
+                <div class="opt-sub">Bring the heat on!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Q2 -->
+        <div class="quiz-q" id="qq2">
+          <div class="q-label">Question 3 of 3</div>
+          <div class="q-text">Your <em>budget?</em></div>
+          <div class="bud-row">
+            <div class="bud-wrap">
+              <span class="bud-sym">₹</span>
+              <input
+                class="bud-input"
+                type="number"
+                id="budgetInput"
+                placeholder="e.g. 300"
+                inputmode="numeric"
+                min="0"
+                max="2000"
+                onkeydown="if (event.key === 'Enter') doFinish();"
+              />
+            </div>
+            <button class="bud-confirm" onclick="doFinish()">
+              Find my meal →
+            </button>
+          </div>
+          <span class="skip-link" onclick="doFinish()">Skip this step</span>
+        </div>
+      </div>
+      <div class="back-swipe-hint">← swipe right to go back</div>
+    </div>
+
+    <!-- ══════════ S3: LOADING ══════════ -->
+    <div class="screen" id="s-loading">
+      <div class="load-wrap">
+        <span class="load-emoji" id="le">🍳</span>
+        <div class="load-title" id="lt">Finding your match…</div>
+        <div class="load-sub" id="ls">Our AI is reading your vibe</div>
+        <div class="load-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <!-- ══════════ S4: RESULTS ══════════ -->
+    <div class="screen" id="s-results">
+      <div class="res-hdr">
+        <div class="res-badge" id="resBadge"></div>
+        <div class="res-title">Your perfect<br /><em>picks</em></div>
+        <div class="res-why" id="resWhy"></div>
+      </div>
+      <div class="rec-wrap" id="recWrap"></div>
+      <div class="sec-hdr" id="fullMenuSection" style="display:none">
+        <h3>Full Menu</h3>
+        <p>Tap + to add to your order</p>
+      </div>
+      <div class="menu-filters" id="menuFilters" style="display:none"></div>
+      <div class="menu-list" id="menuList" style="display:none"></div>
+      <div style="text-align:center;padding:20px 16px 0;position:relative;z-index:5" id="browseMenuBtn">
+        <button onclick="showFullMenu()" style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 28px;color:var(--accent);font-family:'Outfit',sans-serif;font-size:0.85rem;font-weight:500;cursor:pointer;letter-spacing:0.04em;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:all 0.25s">Browse Full Menu ↓</button>
+      </div>
+      <div style="height: 90px"></div>
+    </div>
+
+    <!-- order CTA -->
+    <div id="order-cta">
+      <button class="cta-btn" onclick="openOrder()">
+        🧾 Order Summary
+        <span class="cta-badge" id="ctaBadge">0</span>
+      </button>
+    </div>
+
+    <!-- ══════════ S5: ORDER ══════════ -->
+    <div class="screen" id="s-order">
+      <div class="ord-hdr">
+        <div class="ord-mood" id="ordMood"></div>
+        <div class="ord-title">Your <em>Order</em></div>
+      </div>
+      <div class="ord-items" id="ordItems"></div>
+      <div class="ord-empty" id="ordEmpty" style="display: none">
+        <span class="ord-empty-emoji">🛒</span>
+        <p>Your cart is empty.<br />Go back and add something delicious!</p>
+      </div>
+      <hr class="ord-sep" />
+      <div class="ord-totals" id="ordTotals"></div>
+      <div class="ord-btns">
+        <button class="btn-place" onclick="placeOrder()">✓ Place Order</button>
+        <button class="btn-back" onclick="goBack()">← Make Changes</button>
+      </div>
+    </div>
+
+    <!-- success modal -->
+    <div class="modal-bg" id="modal">
+      <div class="modal">
+        <span class="modal-icon">🎉</span>
+        <div class="modal-title">Order Placed!</div>
+        <div class="modal-sub">
+          Your food is being prepared with love.<br />Estimated wait:
+          <strong>20–25 mins</strong>.
+        </div>
+        <button class="modal-btn" onclick="resetAll()">Start Fresh</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      // ═══════════════════ DATA ═══════════════════
+      const MENU = [
+        {
+          id: 1,
+          name: "Paneer Tikka Masala",
+          cat: "North Indian",
+          sub: "Curry",
+          meal: "Full Meal",
+          cal: 600,
+          price: 190,
+          diet: "Veg",
+          spice: "Medium",
+          prep: 20,
+          moods: ["HAPPY", "STRESSED", "ROMANTIC"],
+          why: "Rich creamy curry fits celebrations and intimate dinners",
+        },
+        {
+          id: 2,
+          name: "Kadhai Paneer",
+          cat: "North Indian",
+          sub: "Curry",
+          meal: "Full Meal",
+          cal: 550,
+          price: 190,
+          diet: "Veg",
+          spice: "Medium-High",
+          prep: 18,
+          moods: ["HAPPY", "EXCITED"],
+          why: "Bold spiced wok dish feels energetic and festive",
+        },
+        {
+          id: 3,
+          name: "Paneer Lababdar",
+          cat: "North Indian",
+          sub: "Curry",
+          meal: "Full Meal",
+          cal: 650,
+          price: 210,
+          diet: "Veg",
+          spice: "Mild",
+          prep: 22,
+          moods: ["SAD", "STRESSED", "ANXIOUS", "ROMANTIC"],
+          why: "Velvety tomato gravy is deeply comforting and indulgent",
+        },
+        {
+          id: 4,
+          name: "Paneer Butter Masala",
+          cat: "North Indian",
+          sub: "Curry",
+          meal: "Full Meal",
+          cal: 700,
+          price: 200,
+          diet: "Veg",
+          spice: "Mild",
+          prep: 20,
+          moods: ["SAD", "STRESSED", "ANXIOUS", "ROMANTIC"],
+          why: "Buttery richness is the classic comfort food response",
+        },
+        {
+          id: 5,
+          name: "Shahi Paneer",
+          cat: "North Indian",
+          sub: "Curry",
+          meal: "Full Meal",
+          cal: 650,
+          price: 190,
+          diet: "Veg",
+          spice: "Mild",
+          prep: 22,
+          moods: ["SAD", "ROMANTIC"],
+          why: "Royal recipe feels special and occasion-worthy",
+        },
+        {
+          id: 6,
+          name: "Palak Paneer",
+          cat: "North Indian",
+          sub: "Curry",
+          meal: "Full Meal",
+          cal: 400,
+          price: 190,
+          diet: "Veg",
+          spice: "Mild",
+          prep: 18,
+          moods: ["TIRED", "ANXIOUS"],
+          why: "Iron-rich spinach base is nourishing and calming",
+        },
+        {
+          id: 7,
+          name: "Dal Makhani",
+          cat: "North Indian",
+          sub: "Dal",
+          meal: "Full Meal",
+          cal: 500,
+          price: 170,
+          diet: "Veg",
+          spice: "Mild",
+          prep: 25,
+          moods: ["SAD", "STRESSED", "ANXIOUS"],
+          why: "Slow-cooked dal is the ultimate soul-warming comfort",
+        },
+        {
+          id: 8,
+          name: "Dal Tadka",
+          cat: "North Indian",
+          sub: "Dal",
+          meal: "Full Meal",
+          cal: 350,
+          price: 150,
+          diet: "Veg",
+          spice: "Medium",
+          prep: 15,
+          moods: ["TIRED", "ANXIOUS"],
+          why: "Light on stomach, warm on soul — perfect when low energy",
+        },
+        {
+          id: 9,
+          name: "Rajma Masala",
+          cat: "North Indian",
+          sub: "Curry",
+          meal: "Full Meal",
+          cal: 450,
+          price: 160,
+          diet: "Veg",
+          spice: "Medium",
+          prep: 20,
+          moods: ["SAD", "STRESSED", "BORED"],
+          why: "Homestyle kidney bean curry sparks nostalgia and comfort",
+        },
+        {
+          id: 10,
+          name: "Chana Masala",
+          cat: "North Indian",
+          sub: "Curry",
+          meal: "Full Meal",
+          cal: 400,
+          price: 170,
+          diet: "Veg",
+          spice: "Medium-High",
+          prep: 18,
+          moods: ["STRESSED", "TIRED", "ANXIOUS"],
+          why: "Protein-dense chickpeas help restore energy levels",
+        },
+        {
+          id: 11,
+          name: "Mix Veg",
+          cat: "North Indian",
+          sub: "Curry",
+          meal: "Full Meal",
+          cal: 300,
+          price: 160,
+          diet: "Veg",
+          spice: "Medium",
+          prep: 15,
+          moods: ["TIRED", "ANXIOUS"],
+          why: "Balanced vegetable medley is gentle and nutritious",
+        },
+        {
+          id: 12,
+          name: "Veg Kolhapuri",
+          cat: "North Indian",
+          sub: "Curry",
+          meal: "Full Meal",
+          cal: 450,
+          price: 180,
+          diet: "Veg",
+          spice: "High",
+          prep: 20,
+          moods: ["HAPPY", "EXCITED"],
+          why: "Fiery Kolhapuri spice blend delivers a bold flavour thrill",
+        },
+        {
+          id: 13,
+          name: "Kadai Vegetable",
+          cat: "North Indian",
+          sub: "Curry",
+          meal: "Full Meal",
+          cal: 350,
+          price: 170,
+          diet: "Veg",
+          spice: "Medium",
+          prep: 16,
+          moods: ["TIRED"],
+          why: "Wholesome mixed veg in light kadai masala",
+        },
+        {
+          id: 14,
+          name: "Navratan Korma",
+          cat: "North Indian",
+          sub: "Curry",
+          meal: "Full Meal",
+          cal: 500,
+          price: 200,
+          diet: "Veg",
+          spice: "Mild",
+          prep: 22,
+          moods: ["SAD", "ROMANTIC"],
+          why: "Nine-jewel korma feels luxurious and emotionally warming",
+        },
+        {
+          id: 15,
+          name: "Butter Roti",
+          cat: "Breads",
+          sub: "Roti",
+          meal: "Light Meal",
+          cal: 150,
+          price: 20,
+          diet: "Veg",
+          spice: "Mild",
+          prep: 5,
+          moods: ["SAD", "STRESSED", "ANXIOUS", "ROMANTIC"],
+          why: "Simple buttered roti pairs with any comfort main",
+        },
+        {
+          id: 16,
+          name: "Plain Naan",
+          cat: "Breads",
+          sub: "Naan",
+          meal: "Light Meal",
+          cal: 200,
+          price: 40,
+          diet: "Veg",
+          spice: "Mild",
+          prep: 8,
+          moods: ["SAD", "ANXIOUS", "ROMANTIC"],
+          why: "Soft naan is a crowd-pleasing pairing for rich curries",
+        },
+        {
+          id: 17,
+          name: "Butter Naan",
+          cat: "Breads",
+          sub: "Naan",
+          meal: "Light Meal",
+          cal: 250,
+          price: 50,
+          diet: "Veg",
+          spice: "Mild",
+          prep: 8,
+          moods: ["SAD", "STRESSED", "ROMANTIC"],
+          why: "Butter-slathered naan is pure indulgent comfort",
+        },
+        {
+          id: 18,
+          name: "Garlic Naan",
+          cat: "Breads",
+          sub: "Naan",
+          meal: "Light Meal",
+          cal: 280,
+          price: 60,
+          diet: "Veg",
+          spice: "Low",
+          prep: 10,
+          moods: ["HAPPY", "EXCITED", "BORED"],
+          why: "Garlic aroma and crisp edges make every meal feel special",
+        },
+        {
+          id: 19,
+          name: "Paneer Tikka",
+          cat: "Starters",
+          sub: "Tikka",
+          meal: "Snack",
+          cal: 350,
+          price: 200,
+          diet: "Veg",
+          spice: "Medium",
+          prep: 15,
+          moods: ["HAPPY", "EXCITED", "ROMANTIC"],
+          why: "Charred paneer tikka is celebratory party food",
+        },
+        {
+          id: 20,
+          name: "Achari Paneer Tikka",
+          cat: "Starters",
+          sub: "Tikka",
+          meal: "Snack",
+          cal: 370,
+          price: 220,
+          diet: "Veg",
+          spice: "Medium-High",
+          prep: 15,
+          moods: ["HAPPY", "EXCITED"],
+          why: "Pickle-spiced tikka delivers bold adventurous flavour",
+        },
+        {
+          id: 21,
+          name: "Mushroom Tikka",
+          cat: "Starters",
+          sub: "Tikka",
+          meal: "Snack",
+          cal: 300,
+          price: 180,
+          diet: "Veg",
+          spice: "Medium",
+          prep: 12,
+          moods: ["HAPPY", "TIRED", "ANXIOUS"],
+          why: "Earthy mushroom is satisfying without being heavy",
+        },
+        {
+          id: 22,
+          name: "Veg Seekh Kabab",
+          cat: "Starters",
+          sub: "Kabab",
+          meal: "Snack",
+          cal: 320,
+          price: 180,
+          diet: "Veg",
+          spice: "Medium",
+          prep: 14,
+          moods: ["HAPPY", "EXCITED"],
+          why: "Grilled kababs are celebratory and crowd-pleasing",
+        },
+        {
+          id: 23,
+          name: "Veg Momos",
+          cat: "Indo-Chinese",
+          sub: "Momos",
+          meal: "Snack",
+          cal: 250,
+          price: 90,
+          diet: "Veg",
+          spice: "Low",
+          prep: 10,
+          moods: ["SAD", "TIRED", "ANXIOUS"],
+          why: "Soft steamed momos are gentle comfort food",
+        },
+        {
+          id: 24,
+          name: "Fried Momos",
+          cat: "Indo-Chinese",
+          sub: "Momos",
+          meal: "Snack",
+          cal: 350,
+          price: 120,
+          diet: "Veg",
+          spice: "Low",
+          prep: 12,
+          moods: ["HAPPY", "EXCITED", "BORED"],
+          why: "Crispy fried momos are a fun indulgent snack",
+        },
+        {
+          id: 25,
+          name: "Spring Roll",
+          cat: "Indo-Chinese",
+          sub: "Snack",
+          meal: "Snack",
+          cal: 300,
+          price: 110,
+          diet: "Veg",
+          spice: "Low",
+          prep: 10,
+          moods: ["HAPPY", "EXCITED", "BORED"],
+          why: "Crunchy rolls are satisfying when bored or celebratory",
+        },
+        {
+          id: 26,
+          name: "Veg Noodles",
+          cat: "Indo-Chinese",
+          sub: "Noodles",
+          meal: "Full Meal",
+          cal: 400,
+          price: 120,
+          diet: "Veg",
+          spice: "Medium",
+          prep: 12,
+          moods: ["HAPPY", "STRESSED", "BORED"],
+          why: "Simple noodles hit the spot when you want easy comfort",
+        },
+        {
+          id: 27,
+          name: "Hakka Noodles",
+          cat: "Indo-Chinese",
+          sub: "Noodles",
+          meal: "Full Meal",
+          cal: 450,
+          price: 130,
+          diet: "Veg",
+          spice: "Medium-High",
+          prep: 12,
+          moods: ["HAPPY", "STRESSED", "BORED"],
+          why: "Spicy hakka noodles are a satisfying stress-eating pick",
+        },
+        {
+          id: 28,
+          name: "Schezwan Noodles",
+          cat: "Indo-Chinese",
+          sub: "Noodles",
+          meal: "Full Meal",
+          cal: 500,
+          price: 140,
+          diet: "Veg",
+          spice: "High",
+          prep: 12,
+          moods: ["HAPPY", "STRESSED", "EXCITED"],
+          why: "Fiery schezwan is an exciting bold-flavour choice",
+        },
+        {
+          id: 29,
+          name: "Veg Fried Rice",
+          cat: "Indo-Chinese",
+          sub: "Rice",
+          meal: "Full Meal",
+          cal: 450,
+          price: 130,
+          diet: "Veg",
+          spice: "Low",
+          prep: 10,
+          moods: ["HAPPY", "BORED"],
+          why: "Classic fried rice is easy, filling and nostalgic",
+        },
+        {
+          id: 30,
+          name: "Chilli Garlic Fried Rice",
+          cat: "Indo-Chinese",
+          sub: "Rice",
+          meal: "Full Meal",
+          cal: 480,
+          price: 140,
+          diet: "Veg",
+          spice: "High",
+          prep: 12,
+          moods: ["HAPPY", "STRESSED", "EXCITED"],
+          why: "Bold chilli-garlic punch wakes up the senses",
+        },
+        {
+          id: 31,
+          name: "Chilli Paneer",
+          cat: "Indo-Chinese",
+          sub: "Paneer",
+          meal: "Full Meal",
+          cal: 500,
+          price: 180,
+          diet: "Veg",
+          spice: "High",
+          prep: 15,
+          moods: ["HAPPY", "STRESSED", "EXCITED"],
+          why: "Spicy-tangy chilli paneer is a mood-lifting indulgence",
+        },
+        {
+          id: 32,
+          name: "Chilli Mushroom",
+          cat: "Indo-Chinese",
+          sub: "Mushroom",
+          meal: "Full Meal",
+          cal: 450,
+          price: 160,
+          diet: "Veg",
+          spice: "High",
+          prep: 14,
+          moods: ["HAPPY", "EXCITED"],
+          why: "Earthy mushroom with fiery chilli sauce",
+        },
+        {
+          id: 33,
+          name: "Manchurian Dry",
+          cat: "Indo-Chinese",
+          sub: "Manchurian",
+          meal: "Snack",
+          cal: 400,
+          price: 150,
+          diet: "Veg",
+          spice: "Medium-High",
+          prep: 14,
+          moods: ["HAPPY", "STRESSED", "EXCITED", "BORED"],
+          why: "Crispy Manchurian balls are endlessly snackable",
+        },
+        {
+          id: 34,
+          name: "Manchurian Gravy",
+          cat: "Indo-Chinese",
+          sub: "Manchurian",
+          meal: "Full Meal",
+          cal: 500,
+          price: 160,
+          diet: "Veg",
+          spice: "Medium",
+          prep: 16,
+          moods: ["SAD", "STRESSED", "BORED"],
+          why: "Saucy Manchurian is a satisfying comfort main",
+        },
+        {
+          id: 35,
+          name: "Honey Chilli Potato",
+          cat: "Indo-Chinese",
+          sub: "Snack",
+          meal: "Snack",
+          cal: 450,
+          price: 120,
+          diet: "Veg",
+          spice: "Medium-High",
+          prep: 12,
+          moods: ["HAPPY", "EXCITED", "BORED"],
+          why: "Sweet-spicy potato bites are impossible to stop eating",
+        },
+        {
+          id: 36,
+          name: "French Fries",
+          cat: "Indo-Chinese",
+          sub: "Snack",
+          meal: "Snack",
+          cal: 350,
+          price: 100,
+          diet: "Veg",
+          spice: "Mild",
+          prep: 8,
+          moods: ["HAPPY", "SAD", "STRESSED", "EXCITED", "ANXIOUS", "BORED"],
+          why: "Fries are the universal comfort snack for any low mood",
+        },
+        {
+          id: 37,
+          name: "Chocolate Brownie",
+          cat: "Desserts",
+          sub: "Brownie",
+          meal: "Snack",
+          cal: 300,
+          price: 90,
+          diet: "Veg",
+          spice: "Mild",
+          prep: 5,
+          moods: ["HAPPY", "SAD", "STRESSED", "EXCITED", "ANXIOUS", "ROMANTIC"],
+          why: "Chocolate triggers serotonin — perfect for sad or romantic moments",
+        },
+        {
+          id: 38,
+          name: "Lemon Soda",
+          cat: "Beverages",
+          sub: "Soda",
+          meal: "Light Meal",
+          cal: 120,
+          price: 60,
+          diet: "Veg",
+          spice: "Mild",
+          prep: 2,
+          moods: ["HAPPY", "TIRED", "ANXIOUS"],
+          why: "Citrus fizz is refreshing and instantly uplifting",
+        },
+        {
+          id: 39,
+          name: "Cold Drink",
+          cat: "Beverages",
+          sub: "Soda",
+          meal: "Light Meal",
+          cal: 150,
+          price: 50,
+          diet: "Veg",
+          spice: "Mild",
+          prep: 1,
+          moods: ["HAPPY", "EXCITED", "BORED"],
+          why: "Classic cold drink pairs with any snack or main",
+        },
+      ];
+
+      const MOODS = [
+        { key: "HAPPY", emoji: "😄", label: "Happy" },
+        { key: "EXCITED", emoji: "🤩", label: "Excited" },
+        { key: "ROMANTIC", emoji: "🥰", label: "Romantic" },
+        { key: "BORED", emoji: "😑", label: "Bored" },
+        { key: "SAD", emoji: "😢", label: "Sad" },
+        { key: "ANXIOUS", emoji: "😰", label: "Anxious" },
+        { key: "TIRED", emoji: "😴", label: "Tired" },
+        { key: "STRESSED", emoji: "😤", label: "Stressed" },
+      ];
+
+      const MOOD_WHY = {
+        HAPPY: "You deserve celebratory, fun food that matches your energy!",
+        EXCITED: "Bold, adventurous flavours for your electric mood.",
+        ROMANTIC: "Something elegant and indulgent — worth savouring slowly.",
+        BORED: "Something snackable and exciting to shake things up.",
+        SAD: "Warm comfort food that wraps you in a delicious hug.",
+        ANXIOUS: "Gentle, nourishing food to help you ease into calm.",
+        TIRED: "Light yet satisfying — fuel without the heaviness.",
+        STRESSED: "Food that soothes, grounds and restores you.",
+      };
+
+      const EMOJI_MAP = {
+        "North Indian": "🍛",
+        "Indo-Chinese": "🥢",
+        Starters: "🔥",
+        Breads: "🫓",
+        Desserts: "🍫",
+        Beverages: "🥤",
+      };
+
+      // ═══════════════════ NUTRIENT DATABASE ═══════════════════
+      // Normalized 0–1 scale per nutrient for each menu item
+      // Keys: prot(ein), carb(s), fat, fiber, vitC, iron, mag(nesium),
+      //       tryp(tophan), omega3, zinc, bVit(amins), capsaicin
+      const ITEM_NUTRIENTS = {
+        1:  { prot:.85, carb:.40, fat:.70, fiber:.20, vitC:.25, iron:.35, mag:.30, tryp:.80, omega3:.10, zinc:.60, bVit:.40, capsaicin:.35 },
+        2:  { prot:.80, carb:.35, fat:.60, fiber:.25, vitC:.30, iron:.30, mag:.35, tryp:.75, omega3:.10, zinc:.55, bVit:.35, capsaicin:.55 },
+        3:  { prot:.80, carb:.45, fat:.75, fiber:.15, vitC:.35, iron:.30, mag:.25, tryp:.80, omega3:.10, zinc:.55, bVit:.30, capsaicin:.15 },
+        4:  { prot:.75, carb:.40, fat:.80, fiber:.10, vitC:.20, iron:.25, mag:.20, tryp:.85, omega3:.15, zinc:.50, bVit:.30, capsaicin:.10 },
+        5:  { prot:.75, carb:.40, fat:.75, fiber:.10, vitC:.15, iron:.30, mag:.25, tryp:.80, omega3:.10, zinc:.55, bVit:.35, capsaicin:.10 },
+        6:  { prot:.70, carb:.30, fat:.50, fiber:.60, vitC:.55, iron:.70, mag:.65, tryp:.60, omega3:.15, zinc:.45, bVit:.55, capsaicin:.10 },
+        7:  { prot:.65, carb:.55, fat:.50, fiber:.55, vitC:.10, iron:.50, mag:.50, tryp:.55, omega3:.05, zinc:.40, bVit:.45, capsaicin:.15 },
+        8:  { prot:.55, carb:.50, fat:.30, fiber:.45, vitC:.15, iron:.45, mag:.45, tryp:.50, omega3:.05, zinc:.35, bVit:.50, capsaicin:.30 },
+        9:  { prot:.60, carb:.55, fat:.35, fiber:.65, vitC:.20, iron:.55, mag:.50, tryp:.45, omega3:.05, zinc:.40, bVit:.45, capsaicin:.30 },
+        10: { prot:.60, carb:.50, fat:.30, fiber:.60, vitC:.25, iron:.50, mag:.55, tryp:.40, omega3:.05, zinc:.40, bVit:.50, capsaicin:.45 },
+        11: { prot:.35, carb:.45, fat:.25, fiber:.55, vitC:.50, iron:.40, mag:.45, tryp:.30, omega3:.10, zinc:.25, bVit:.55, capsaicin:.25 },
+        12: { prot:.40, carb:.45, fat:.40, fiber:.40, vitC:.35, iron:.40, mag:.40, tryp:.30, omega3:.05, zinc:.30, bVit:.40, capsaicin:.80 },
+        13: { prot:.35, carb:.40, fat:.30, fiber:.50, vitC:.45, iron:.35, mag:.40, tryp:.25, omega3:.10, zinc:.25, bVit:.50, capsaicin:.35 },
+        14: { prot:.50, carb:.50, fat:.60, fiber:.30, vitC:.20, iron:.35, mag:.35, tryp:.55, omega3:.20, zinc:.40, bVit:.35, capsaicin:.10 },
+        15: { prot:.15, carb:.65, fat:.30, fiber:.15, vitC:.05, iron:.15, mag:.15, tryp:.15, omega3:.05, zinc:.10, bVit:.20, capsaicin:.00 },
+        16: { prot:.15, carb:.70, fat:.25, fiber:.10, vitC:.05, iron:.15, mag:.10, tryp:.15, omega3:.05, zinc:.10, bVit:.15, capsaicin:.00 },
+        17: { prot:.15, carb:.65, fat:.35, fiber:.10, vitC:.05, iron:.15, mag:.10, tryp:.15, omega3:.05, zinc:.10, bVit:.15, capsaicin:.00 },
+        18: { prot:.15, carb:.65, fat:.35, fiber:.12, vitC:.10, iron:.15, mag:.15, tryp:.15, omega3:.05, zinc:.12, bVit:.20, capsaicin:.05 },
+        19: { prot:.80, carb:.20, fat:.45, fiber:.15, vitC:.25, iron:.25, mag:.30, tryp:.70, omega3:.10, zinc:.55, bVit:.35, capsaicin:.35 },
+        20: { prot:.80, carb:.20, fat:.45, fiber:.15, vitC:.30, iron:.25, mag:.30, tryp:.70, omega3:.10, zinc:.55, bVit:.35, capsaicin:.50 },
+        21: { prot:.45, carb:.20, fat:.30, fiber:.30, vitC:.15, iron:.35, mag:.30, tryp:.35, omega3:.05, zinc:.50, bVit:.55, capsaicin:.30 },
+        22: { prot:.55, carb:.35, fat:.30, fiber:.35, vitC:.20, iron:.35, mag:.35, tryp:.40, omega3:.05, zinc:.35, bVit:.40, capsaicin:.30 },
+        23: { prot:.40, carb:.50, fat:.20, fiber:.25, vitC:.15, iron:.20, mag:.20, tryp:.35, omega3:.05, zinc:.20, bVit:.25, capsaicin:.10 },
+        24: { prot:.35, carb:.50, fat:.45, fiber:.15, vitC:.10, iron:.18, mag:.15, tryp:.30, omega3:.05, zinc:.18, bVit:.20, capsaicin:.10 },
+        25: { prot:.20, carb:.50, fat:.45, fiber:.20, vitC:.20, iron:.15, mag:.15, tryp:.15, omega3:.05, zinc:.10, bVit:.20, capsaicin:.05 },
+        26: { prot:.25, carb:.70, fat:.30, fiber:.20, vitC:.15, iron:.15, mag:.15, tryp:.20, omega3:.05, zinc:.10, bVit:.20, capsaicin:.25 },
+        27: { prot:.25, carb:.70, fat:.35, fiber:.20, vitC:.15, iron:.15, mag:.15, tryp:.20, omega3:.05, zinc:.10, bVit:.20, capsaicin:.45 },
+        28: { prot:.25, carb:.65, fat:.40, fiber:.20, vitC:.20, iron:.15, mag:.15, tryp:.20, omega3:.05, zinc:.10, bVit:.20, capsaicin:.75 },
+        29: { prot:.20, carb:.75, fat:.30, fiber:.15, vitC:.15, iron:.12, mag:.12, tryp:.15, omega3:.05, zinc:.08, bVit:.18, capsaicin:.05 },
+        30: { prot:.20, carb:.70, fat:.35, fiber:.15, vitC:.20, iron:.15, mag:.15, tryp:.15, omega3:.05, zinc:.10, bVit:.20, capsaicin:.65 },
+        31: { prot:.75, carb:.30, fat:.50, fiber:.15, vitC:.30, iron:.25, mag:.25, tryp:.65, omega3:.10, zinc:.50, bVit:.30, capsaicin:.70 },
+        32: { prot:.40, carb:.25, fat:.35, fiber:.25, vitC:.15, iron:.35, mag:.30, tryp:.30, omega3:.05, zinc:.50, bVit:.55, capsaicin:.65 },
+        33: { prot:.30, carb:.45, fat:.40, fiber:.20, vitC:.20, iron:.20, mag:.20, tryp:.25, omega3:.05, zinc:.15, bVit:.25, capsaicin:.45 },
+        34: { prot:.30, carb:.45, fat:.40, fiber:.20, vitC:.20, iron:.20, mag:.20, tryp:.25, omega3:.05, zinc:.15, bVit:.25, capsaicin:.30 },
+        35: { prot:.15, carb:.60, fat:.45, fiber:.15, vitC:.25, iron:.12, mag:.15, tryp:.10, omega3:.05, zinc:.08, bVit:.15, capsaicin:.50 },
+        36: { prot:.10, carb:.65, fat:.40, fiber:.15, vitC:.15, iron:.10, mag:.15, tryp:.10, omega3:.05, zinc:.08, bVit:.10, capsaicin:.05 },
+        37: { prot:.10, carb:.55, fat:.50, fiber:.15, vitC:.05, iron:.30, mag:.40, tryp:.40, omega3:.05, zinc:.25, bVit:.15, capsaicin:.00 },
+        38: { prot:.02, carb:.30, fat:.00, fiber:.05, vitC:.75, iron:.05, mag:.10, tryp:.00, omega3:.00, zinc:.02, bVit:.10, capsaicin:.00 },
+        39: { prot:.00, carb:.40, fat:.00, fiber:.00, vitC:.05, iron:.02, mag:.02, tryp:.00, omega3:.00, zinc:.00, bVit:.02, capsaicin:.00 },
+      };
+
+      // ═══════════════════ MOOD → NUTRIENT AFFINITY ═══════════════════
+      // Weights determine how much each nutrient boosts the score for a given mood.
+      // Grounded in nutritional psychology research:
+      //   - Tryptophan → serotonin precursor (SAD, ANXIOUS)
+      //   - Magnesium → cortisol regulation (STRESSED, ANXIOUS)
+      //   - Iron + B vitamins → energy production (TIRED)
+      //   - Vitamin C → adrenal support (STRESSED, TIRED)
+      //   - Omega-3 → anti-inflammatory, mood stabilizer (SAD)
+      //   - Capsaicin → endorphin release (BORED, EXCITED)
+      //   - Zinc → libido & mood (ROMANTIC)
+      //   - Protein → dopamine precursor (HAPPY, EXCITED)
+      //   - Fiber → blood sugar stability (ANXIOUS)
+      const MOOD_NUTRIENTS = {
+        HAPPY:    { prot: 8, carb: 3, fat: 5, fiber: 2, vitC: 3, iron: 2, mag: 2, tryp: 5, omega3: 3, zinc: 3, bVit: 3, capsaicin: 2 },
+        EXCITED:  { prot: 7, carb: 4, fat: 4, fiber: 2, vitC: 3, iron: 3, mag: 2, tryp: 3, omega3: 2, zinc: 3, bVit: 4, capsaicin: 7 },
+        ROMANTIC: { prot: 5, carb: 4, fat: 8, fiber: 1, vitC: 2, iron: 3, mag: 4, tryp: 8, omega3: 5, zinc: 9, bVit: 3, capsaicin: 3 },
+        BORED:    { prot: 3, carb: 4, fat: 5, fiber: 2, vitC: 3, iron: 2, mag: 2, tryp: 2, omega3: 2, zinc: 2, bVit: 3, capsaicin: 9 },
+        SAD:      { prot: 4, carb: 7, fat: 6, fiber: 3, vitC: 4, iron: 4, mag: 6, tryp: 9, omega3: 8, zinc: 4, bVit: 5, capsaicin: 1 },
+        ANXIOUS:  { prot: 4, carb: 5, fat: 3, fiber: 7, vitC: 5, iron: 4, mag: 9, tryp: 8, omega3: 6, zinc: 4, bVit: 7, capsaicin: 1 },
+        TIRED:    { prot: 8, carb: 6, fat: 3, fiber: 5, vitC: 7, iron: 9, mag: 6, tryp: 3, omega3: 3, zinc: 4, bVit: 9, capsaicin: 2 },
+        STRESSED: { prot: 5, carb: 6, fat: 5, fiber: 4, vitC: 8, iron: 4, mag: 9, tryp: 7, omega3: 6, zinc: 4, bVit: 6, capsaicin: 2 },
+      };
+
+      // ═══════════════════ EXTENDED FOOD DATA ═══════════════════
+      // gi: glycemic index (0–1, lower = steadier blood sugar)
+      // hydra: hydration factor (0–1, higher = more hydrating)
+      // flav: flavor profile { umami, sweet, sour, bitter, spicy } (0–1)
+      // allergens: common allergens present
+      // prepG: "fast" (<10min), "med" (10-18min), "slow" (>18min)
+      const ITEM_EXTRA = {
+        1:  { gi:.40, hydra:.35, flav:{umami:.85,sweet:.20,sour:.15,bitter:.05,spicy:.40}, allergens:["dairy","nuts"], prepG:"slow" },
+        2:  { gi:.38, hydra:.30, flav:{umami:.80,sweet:.15,sour:.10,bitter:.05,spicy:.60}, allergens:["dairy"], prepG:"med" },
+        3:  { gi:.42, hydra:.40, flav:{umami:.85,sweet:.25,sour:.20,bitter:.05,spicy:.15}, allergens:["dairy","nuts"], prepG:"slow" },
+        4:  { gi:.45, hydra:.40, flav:{umami:.90,sweet:.30,sour:.10,bitter:.05,spicy:.10}, allergens:["dairy","nuts"], prepG:"slow" },
+        5:  { gi:.43, hydra:.35, flav:{umami:.85,sweet:.25,sour:.10,bitter:.05,spicy:.10}, allergens:["dairy","nuts"], prepG:"slow" },
+        6:  { gi:.30, hydra:.45, flav:{umami:.70,sweet:.15,sour:.10,bitter:.15,spicy:.10}, allergens:["dairy"], prepG:"med" },
+        7:  { gi:.35, hydra:.40, flav:{umami:.80,sweet:.15,sour:.05,bitter:.10,spicy:.15}, allergens:["dairy"], prepG:"slow" },
+        8:  { gi:.38, hydra:.45, flav:{umami:.65,sweet:.10,sour:.15,bitter:.10,spicy:.30}, allergens:[], prepG:"med" },
+        9:  { gi:.40, hydra:.40, flav:{umami:.75,sweet:.15,sour:.15,bitter:.05,spicy:.30}, allergens:[], prepG:"slow" },
+        10: { gi:.35, hydra:.35, flav:{umami:.70,sweet:.10,sour:.20,bitter:.10,spicy:.50}, allergens:[], prepG:"med" },
+        11: { gi:.32, hydra:.50, flav:{umami:.55,sweet:.20,sour:.10,bitter:.10,spicy:.25}, allergens:[], prepG:"med" },
+        12: { gi:.40, hydra:.30, flav:{umami:.65,sweet:.10,sour:.15,bitter:.10,spicy:.85}, allergens:[], prepG:"slow" },
+        13: { gi:.33, hydra:.45, flav:{umami:.60,sweet:.15,sour:.10,bitter:.10,spicy:.35}, allergens:[], prepG:"med" },
+        14: { gi:.45, hydra:.35, flav:{umami:.75,sweet:.35,sour:.05,bitter:.05,spicy:.10}, allergens:["dairy","nuts"], prepG:"slow" },
+        15: { gi:.70, hydra:.10, flav:{umami:.20,sweet:.10,sour:.05,bitter:.05,spicy:.00}, allergens:["gluten"], prepG:"fast" },
+        16: { gi:.72, hydra:.10, flav:{umami:.15,sweet:.10,sour:.05,bitter:.05,spicy:.00}, allergens:["gluten","dairy"], prepG:"fast" },
+        17: { gi:.70, hydra:.10, flav:{umami:.25,sweet:.15,sour:.05,bitter:.05,spicy:.00}, allergens:["gluten","dairy"], prepG:"fast" },
+        18: { gi:.68, hydra:.10, flav:{umami:.35,sweet:.10,sour:.05,bitter:.10,spicy:.10}, allergens:["gluten","dairy"], prepG:"med" },
+        19: { gi:.25, hydra:.20, flav:{umami:.75,sweet:.10,sour:.15,bitter:.05,spicy:.40}, allergens:["dairy"], prepG:"med" },
+        20: { gi:.25, hydra:.20, flav:{umami:.70,sweet:.05,sour:.30,bitter:.10,spicy:.55}, allergens:["dairy"], prepG:"med" },
+        21: { gi:.20, hydra:.25, flav:{umami:.70,sweet:.05,sour:.10,bitter:.15,spicy:.30}, allergens:[], prepG:"med" },
+        22: { gi:.35, hydra:.20, flav:{umami:.65,sweet:.10,sour:.10,bitter:.05,spicy:.35}, allergens:[], prepG:"med" },
+        23: { gi:.55, hydra:.30, flav:{umami:.50,sweet:.10,sour:.15,bitter:.05,spicy:.10}, allergens:["gluten"], prepG:"med" },
+        24: { gi:.60, hydra:.15, flav:{umami:.45,sweet:.10,sour:.10,bitter:.05,spicy:.15}, allergens:["gluten"], prepG:"med" },
+        25: { gi:.58, hydra:.15, flav:{umami:.35,sweet:.10,sour:.10,bitter:.05,spicy:.05}, allergens:["gluten"], prepG:"med" },
+        26: { gi:.65, hydra:.15, flav:{umami:.45,sweet:.10,sour:.10,bitter:.05,spicy:.30}, allergens:["gluten"], prepG:"med" },
+        27: { gi:.63, hydra:.15, flav:{umami:.50,sweet:.10,sour:.10,bitter:.05,spicy:.50}, allergens:["gluten"], prepG:"med" },
+        28: { gi:.60, hydra:.15, flav:{umami:.50,sweet:.05,sour:.15,bitter:.10,spicy:.80}, allergens:["gluten"], prepG:"med" },
+        29: { gi:.70, hydra:.15, flav:{umami:.40,sweet:.10,sour:.05,bitter:.05,spicy:.05}, allergens:[], prepG:"med" },
+        30: { gi:.65, hydra:.15, flav:{umami:.45,sweet:.05,sour:.15,bitter:.10,spicy:.70}, allergens:[], prepG:"med" },
+        31: { gi:.30, hydra:.25, flav:{umami:.70,sweet:.10,sour:.25,bitter:.05,spicy:.75}, allergens:["dairy"], prepG:"med" },
+        32: { gi:.25, hydra:.25, flav:{umami:.65,sweet:.05,sour:.20,bitter:.15,spicy:.70}, allergens:[], prepG:"med" },
+        33: { gi:.50, hydra:.20, flav:{umami:.60,sweet:.15,sour:.20,bitter:.05,spicy:.50}, allergens:["gluten"], prepG:"med" },
+        34: { gi:.48, hydra:.40, flav:{umami:.65,sweet:.15,sour:.20,bitter:.05,spicy:.35}, allergens:["gluten"], prepG:"med" },
+        35: { gi:.65, hydra:.10, flav:{umami:.30,sweet:.55,sour:.10,bitter:.05,spicy:.45}, allergens:[], prepG:"med" },
+        36: { gi:.75, hydra:.05, flav:{umami:.20,sweet:.10,sour:.05,bitter:.05,spicy:.05}, allergens:[], prepG:"fast" },
+        37: { gi:.55, hydra:.10, flav:{umami:.15,sweet:.90,sour:.05,bitter:.40,spicy:.00}, allergens:["dairy","gluten"], prepG:"fast" },
+        38: { gi:.30, hydra:.90, flav:{umami:.05,sweet:.30,sour:.70,bitter:.10,spicy:.00}, allergens:[], prepG:"fast" },
+        39: { gi:.70, hydra:.85, flav:{umami:.05,sweet:.80,sour:.10,bitter:.05,spicy:.00}, allergens:[], prepG:"fast" },
+      };
+
+      // ═══════════════════ TIME-OF-DAY AWARENESS ═══════════════════
+      function getTimeSlot() {
+        const h = new Date().getHours();
+        if (h >= 6 && h < 11) return "morning";
+        if (h >= 11 && h < 15) return "lunch";
+        if (h >= 15 && h < 20) return "evening";
+        if (h >= 20 && h < 23) return "dinner";
+        return "latenight";
+      }
+      const TIME_MEAL_PREF = {
+        morning:   { "Snack": 8, "Light Meal": 10, "Full Meal": 3 },
+        lunch:     { "Snack": 3, "Light Meal": 5,  "Full Meal": 10 },
+        evening:   { "Snack": 10, "Light Meal": 7, "Full Meal": 4 },
+        dinner:    { "Snack": 3, "Light Meal": 5,  "Full Meal": 10 },
+        latenight: { "Snack": 8, "Light Meal": 6,  "Full Meal": 5 },
+      };
+      const TIME_CAT_PREF = {
+        morning:   { "Beverages": 8, "Breads": 6, "Starters": 3, "North Indian": 4, "Indo-Chinese": 2, "Desserts": 3 },
+        lunch:     { "Beverages": 4, "Breads": 5, "Starters": 5, "North Indian": 9, "Indo-Chinese": 8, "Desserts": 4 },
+        evening:   { "Beverages": 6, "Breads": 3, "Starters": 9, "North Indian": 4, "Indo-Chinese": 7, "Desserts": 6 },
+        dinner:    { "Beverages": 4, "Breads": 6, "Starters": 5, "North Indian": 9, "Indo-Chinese": 8, "Desserts": 5 },
+        latenight: { "Beverages": 5, "Breads": 4, "Starters": 6, "North Indian": 7, "Indo-Chinese": 8, "Desserts": 7 },
+      };
+
+      // ═══════════════════ FLAVOR → MOOD AFFINITY ═══════════════════
+      // What flavors each mood craves (based on food psychology)
+      const FLAVOR_MOOD = {
+        HAPPY:    { umami:.7, sweet:.6, sour:.4, bitter:.2, spicy:.5 },
+        EXCITED:  { umami:.5, sweet:.4, sour:.6, bitter:.3, spicy:.9 },
+        ROMANTIC: { umami:.8, sweet:.8, sour:.3, bitter:.2, spicy:.3 },
+        BORED:    { umami:.4, sweet:.5, sour:.8, bitter:.4, spicy:.7 },
+        SAD:      { umami:.9, sweet:.7, sour:.2, bitter:.1, spicy:.2 },
+        ANXIOUS:  { umami:.6, sweet:.4, sour:.2, bitter:.3, spicy:.1 },
+        TIRED:    { umami:.7, sweet:.5, sour:.3, bitter:.2, spicy:.3 },
+        STRESSED: { umami:.8, sweet:.6, sour:.3, bitter:.2, spicy:.3 },
+      };
+
+      // ═══════════════════ GI INDEX → MOOD PREFERENCE ═══════════════════
+      // Lower value = mood prefers LOW GI food (blood sugar stability)
+      const GI_MOOD_PREF = {
+        HAPPY: .50, EXCITED: .60, ROMANTIC: .40, BORED: .50,
+        SAD: .40, ANXIOUS: .25, TIRED: .55, STRESSED: .30,
+      };
+
+      // ═══════════════════ HYDRATION → MOOD IMPORTANCE ═══════════════════
+      const HYDRA_MOOD = {
+        HAPPY: .3, EXCITED: .5, ROMANTIC: .3, BORED: .3,
+        SAD: .4, ANXIOUS: .5, TIRED: .8, STRESSED: .6,
+      };
+
+      // ═══════════════════ ORDER HISTORY (localStorage) ═══════════════════
+      function saveOrderHistory(items) {
+        try {
+          const hist = JSON.parse(localStorage.getItem("munchers_history") || "[]");
+          hist.unshift({ ts: Date.now(), mood: S.mood, items });
+          if (hist.length > 20) hist.length = 20;
+          localStorage.setItem("munchers_history", JSON.stringify(hist));
+        } catch(e) {}
+      }
+      function getOrderHistory() {
+        try { return JSON.parse(localStorage.getItem("munchers_history") || "[]"); }
+        catch(e) { return []; }
+      }
+      function getFrequentItems() {
+        const hist = getOrderHistory();
+        const freq = {};
+        hist.forEach(o => o.items.forEach(id => { freq[id] = (freq[id]||0) + 1; }));
+        return Object.entries(freq).sort((a,b) => b[1]-a[1]).slice(0,5).map(x => +x[0]);
+      }
+
+      // ═══════════════════ STATE ═══════════════════
+      const S = {
+        mood: null,
+        hunger: null,
+        cat: null,
+        spice: null,
+        budget: null,
+        hurry: false,
+        partySize: 1,
+        cart: {},
+        screen: "s-mood",
+        qStep: 0,
+        aiRecs: null,
+      };
+
+      // ═══════════════════ WHEEL ═══════════════════
+      let wheelAngle = 0,
+        isDragging = false,
+        lastY = 0,
+        lastX = 0,
+        velocity = 0,
+        animId = null;
+      const N = MOODS.length;
+      const RADIUS = 130; // px from center to node center
+
+      function buildWheel() {
+        const ring = document.getElementById("wheelRing");
+        ring.innerHTML = "";
+        MOODS.forEach((m, i) => {
+          const angleDeg = (360 / N) * i;
+          const angleRad = ((angleDeg - 90) * Math.PI) / 180;
+          const x = Math.cos(angleRad) * RADIUS;
+          const y = Math.sin(angleRad) * RADIUS;
+          const node = document.createElement("div");
+          node.className = "mood-node";
+          node.dataset.idx = i;
+          node.style.cssText = `transform: translate(calc(${x}px - 29px), calc(${y}px - 29px));`;
+          node.innerHTML = `<div class="node-bubble">${m.emoji}</div><div class="node-label">${m.label}</div>`;
+          node.addEventListener("click", () => snapToMood(i));
+          ring.appendChild(node);
+        });
+        updateWheel();
+      }
+
+      function updateWheel() {
+        document.getElementById("wheelRing").style.transform =
+          `rotate(${wheelAngle}deg)`;
+        // counter-rotate nodes so they stay upright
+        document.querySelectorAll(".mood-node").forEach((n) => {
+          n.style.transform =
+            n.style.transform.split(" rotate(")[0] +
+            ` rotate(${-wheelAngle}deg)`;
+        });
+        // find closest mood to top (270° = top in our system where 0 starts right)
+        const activeMoodIdx = getActiveMoodIdx();
+        document
+          .querySelectorAll(".mood-node")
+          .forEach((n, i) => n.classList.toggle("active", i === activeMoodIdx));
+      }
+
+      function getActiveMoodIdx() {
+        // which node is nearest to the top (-90 deg position)
+        const norm = ((wheelAngle % 360) + 360) % 360;
+        const stepDeg = 360 / N;
+        const idx = Math.round(norm / stepDeg) % N;
+        return (N - idx) % N;
+      }
+
+      function snapToMood(idx) {
+        const stepDeg = 360 / N;
+        // calculate target angle so node idx is at top
+        const targetAngle = -idx * stepDeg;
+        // normalize to nearest
+        const cur = ((wheelAngle % 360) + 360) % 360;
+        let diff = ((targetAngle - (wheelAngle % 360) + 540) % 360) - 180;
+        wheelAngle += diff;
+        velocity = 0;
+        cancelAnimationFrame(animId);
+        animateToAngle(wheelAngle, () => selectMood(idx));
+      }
+
+      function animateToAngle(target, cb) {
+        const start = wheelAngle;
+        const dur = 400;
+        const t0 = performance.now();
+        function frame(t) {
+          const p = Math.min((t - t0) / dur, 1);
+          const ease = 1 - Math.pow(1 - p, 3);
+          wheelAngle = start + (target - start) * ease;
+          updateWheel();
+          if (p < 1) animId = requestAnimationFrame(frame);
+          else {
+            wheelAngle = target;
+            updateWheel();
+            cb && cb();
+          }
+        }
+        animId = requestAnimationFrame(frame);
+      }
+
+      function selectMood(idx) {
+        const mood = MOODS[idx];
+        S.mood = mood.key;
+        // center pop
+        const ce = document.getElementById("centerEmoji");
+        const cl = document.getElementById("centerLabel");
+        ce.className = "center-emoji";
+        void ce.offsetWidth;
+        ce.textContent = mood.emoji;
+        ce.className = "center-emoji pop";
+        cl.textContent = mood.label;
+        // theme
+        document.body.className = "mood-" + mood.key.toLowerCase();
+        // go to quiz after short delay
+        setTimeout(() => {
+          S.qStep = 0;
+          showQStep(0);
+          showScreen("s-quiz");
+        }, 580);
+      }
+
+      // drag / touch
+      const wa = document.getElementById("wheelArea");
+      wa.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        velocity = 0;
+        cancelAnimationFrame(animId);
+      });
+      wa.addEventListener(
+        "touchstart",
+        (e) => {
+          isDragging = true;
+          lastX = e.touches[0].clientX;
+          lastY = e.touches[0].clientY;
+          velocity = 0;
+          cancelAnimationFrame(animId);
+        },
+        { passive: true },
+      );
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX,
+          dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        wheelAngle += dx * 0.5;
+        velocity = dx * 0.5;
+        updateWheel();
+      });
+      window.addEventListener(
+        "touchmove",
+        (e) => {
+          if (!isDragging) return;
+          const dx = e.touches[0].clientX - lastX;
+          lastX = e.touches[0].clientX;
+          lastY = e.touches[0].clientY;
+          wheelAngle += dx * 0.6;
+          velocity = dx * 0.6;
+          updateWheel();
+          e.preventDefault();
+        },
+        { passive: false },
+      );
+      window.addEventListener("mouseup", () => {
+        if (isDragging) {
+          isDragging = false;
+          inertiaAndSnap();
+        }
+      });
+      window.addEventListener("touchend", () => {
+        if (isDragging) {
+          isDragging = false;
+          inertiaAndSnap();
+        }
+      });
+
+      function inertiaAndSnap() {
+        let v = velocity;
+        function frame() {
+          if (Math.abs(v) < 0.3) {
+            snapNearest();
+            return;
+          }
+          v *= 0.94;
+          wheelAngle += v;
+          updateWheel();
+          animId = requestAnimationFrame(frame);
+        }
+        animId = requestAnimationFrame(frame);
+      }
+
+      function snapNearest() {
+        const idx = getActiveMoodIdx();
+        snapToMood(idx);
+      }
+
+      buildWheel();
+
+      // ═══════════════════ SCREENS ═══════════════════
+      function showScreen(id) {
+        const cur = document.getElementById(S.screen);
+        cur.classList.add("exit");
+        setTimeout(() => cur.classList.remove("active", "exit"), 380);
+        S.screen = id;
+        const next = document.getElementById(id);
+        next.classList.add("active");
+        if (id === "s-results") {
+          const tot = Object.values(S.cart).reduce((a, b) => a + b, 0);
+          document
+            .getElementById("order-cta")
+            .classList.toggle("show", tot > 0);
+        } else {
+          document.getElementById("order-cta").classList.remove("show");
+        }
+      }
+
+      function goBack() {
+        const map = {
+          "s-quiz": "s-mood",
+          "s-results": "s-quiz",
+          "s-order": "s-results",
+        };
+        const prev = map[S.screen];
+        if (prev) showScreen(prev);
+      }
+
+      // swipe back
+      let tx0 = 0;
+      document.addEventListener(
+        "touchstart",
+        (e) => {
+          tx0 = e.touches[0].clientX;
+        },
+        { passive: true },
+      );
+      document.addEventListener("touchend", (e) => {
+        if (e.changedTouches[0].clientX - tx0 > 65 && S.screen !== "s-mood")
+          goBack();
+      });
+
+      // ═══════════════════ QUIZ ═══════════════════
+      function showQStep(n) {
+        document
+          .querySelectorAll(".quiz-q")
+          .forEach((q) => q.classList.remove("vis", "out"));
+        S.qStep = n;
+        for (let i = 0; i < 3; i++) {
+          const d = document.getElementById("qd" + i);
+          if (d) d.className = "qdot" + (i < n ? " done" : i === n ? " cur" : "");
+        }
+        const el = document.getElementById("qq" + n);
+        if (el) el.classList.add("vis");
+      }
+
+      function pickQ(el) {
+        const g = el.dataset.g,
+          v = el.dataset.v;
+        document
+          .querySelectorAll(`.q-opt[data-g="${g}"]`)
+          .forEach((b) => b.classList.remove("chosen"));
+        el.classList.add("chosen");
+        S[g] = v;
+        const cur = document.getElementById("qq" + S.qStep);
+        cur.classList.add("out");
+        setTimeout(() => {
+          if (S.qStep < 2) showQStep(S.qStep + 1);
+          else doFinish();
+        }, 220);
+      }
+
+      function doFinish() {
+        S.budget = +document.getElementById("budgetInput").value || null;
+        showScreen("s-loading");
+        runLoad();
+      }
+
+      // ═══════════════════ LOADING ═══════════════════
+      const LF = [
+        ["🍳", "Firing up the tandoor…", "Reading your mood"],
+        ["🤖", "AI is thinking…", "Matching vibe to menu"],
+        ["🧂", "Seasoning results…", "Almost done"],
+        ["🍽️", "Plating your picks…", "Ready!"],
+      ];
+      function runLoad() {
+        let i = 0;
+        const iv = setInterval(() => {
+          document.getElementById("le").textContent = LF[i % 4][0];
+          document.getElementById("lt").textContent = LF[i % 4][1];
+          document.getElementById("ls").textContent = LF[i % 4][2];
+          i++;
+        }, 400);
+
+        const payload = {
+          mood: S.mood, hunger_level: S.hunger, budget: S.budget,
+          category: S.cat, spice: S.spice, hurry: S.hurry, partySize: S.partySize,
+        };
+
+        fetch("/recommend", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        })
+          .then((r) => r.json())
+          .then((data) => {
+            clearInterval(iv);
+            S.aiRecs = data.error ? null : data.recommendations;
+            buildResults();
+            showScreen("s-results");
+            setTimeout(slideCards, 100);
+          })
+          .catch(() => {
+            clearInterval(iv);
+            S.aiRecs = null;
+            buildResults();
+            showScreen("s-results");
+            setTimeout(slideCards, 100);
+          });
+      }
+
+      // ═══════════════════ ENGINE ═══════════════════
+      function score(item) {
+        let s = 0;
+        const ex = ITEM_EXTRA[item.id] || {};
+        const nut = ITEM_NUTRIENTS[item.id] || {};
+        const ts = getTimeSlot();
+
+        // ── 1. MOOD MATCH (0-35 pts) ──
+        if (item.moods.includes(S.mood)) s += 35;
+
+        // ── 2. HUNGER LEVEL (0-15 pts) ──
+        if (S.hunger && item.meal === S.hunger) s += 15;
+
+        // ── 3. SPICE PREFERENCE (0-10 pts) ──
+        if (S.spice) {
+          const sp = item.spice.toLowerCase();
+          if (S.spice === "mild" && (sp.includes("mild") || sp.includes("low"))) s += 10;
+          if (S.spice === "medium" && sp.includes("medium")) s += 10;
+          if (S.spice === "high" && (sp.includes("high") || sp.includes("medium-high"))) s += 10;
+        }
+
+        // ── 4. BUDGET FIT (−20 to +5 pts) ──
+        if (!S.budget || item.price <= S.budget) s += 5;
+        else s -= 20;
+
+        // ── 5. MACRONUTRIENT-MOOD AFFINITY (0-20 pts) ──
+        if (S.mood && MOOD_NUTRIENTS[S.mood]) {
+          const aff = MOOD_NUTRIENTS[S.mood];
+          let ns = 0, tw = 0;
+          for (const k in aff) {
+            if (nut[k] !== undefined) { ns += nut[k] * aff[k]; tw += aff[k]; }
+          }
+          if (tw > 0) s += Math.round((ns / tw) * 20);
+        }
+
+        // ── 6. TIME-OF-DAY AWARENESS (0-8 pts) ──
+        const mealPref = TIME_MEAL_PREF[ts];
+        if (mealPref && mealPref[item.meal]) {
+          s += Math.round(mealPref[item.meal] * 0.8);
+        }
+        const catPref = TIME_CAT_PREF[ts];
+        if (catPref && catPref[item.cat]) {
+          s += Math.round(catPref[item.cat] * 0.5);
+        }
+
+        // ── 7. FLAVOR PROFILE MATCHING (0-12 pts) ──
+        if (S.mood && FLAVOR_MOOD[S.mood] && ex.flav) {
+          const fm = FLAVOR_MOOD[S.mood];
+          let flavScore = 0, flavCount = 0;
+          for (const f in fm) {
+            if (ex.flav[f] !== undefined) {
+              flavScore += ex.flav[f] * fm[f];
+              flavCount++;
+            }
+          }
+          if (flavCount > 0) s += Math.round((flavScore / flavCount) * 12);
+        }
+
+        // ── 8. GLYCEMIC INDEX / BLOOD SUGAR (−5 to +8 pts) ──
+        if (S.mood && ex.gi !== undefined && GI_MOOD_PREF[S.mood] !== undefined) {
+          const giPref = GI_MOOD_PREF[S.mood]; // lower = prefers low GI
+          const giDiff = Math.abs(ex.gi - giPref);
+          // Reward items whose GI is close to the mood's preferred GI
+          s += Math.round((1 - giDiff) * 8);
+          // Extra penalty for high GI when mood needs stability (anxious/stressed)
+          if (giPref < 0.35 && ex.gi > 0.65) s -= 5;
+        }
+
+        // ── 9. HYDRATION FACTOR (0-6 pts) ──
+        if (S.mood && ex.hydra !== undefined && HYDRA_MOOD[S.mood]) {
+          s += Math.round(ex.hydra * HYDRA_MOOD[S.mood] * 6);
+        }
+
+        // ── 10. PREP URGENCY (−8 to +8 pts) ──
+        if (S.hurry) {
+          if (ex.prepG === "fast") s += 8;
+          else if (ex.prepG === "med") s += 2;
+          else if (ex.prepG === "slow") s -= 8;
+        }
+
+        // ── 11. ORDER HISTORY FAMILIARITY (0-5 pts) ──
+        const freqItems = getFrequentItems();
+        if (freqItems.includes(item.id)) s += 5;
+
+        // ── 12. PARTY SIZE VARIETY (bonus for varied categories) ──
+        // Higher party size = boost variety of categories
+        if (S.partySize > 1) {
+          const cartCats = Object.keys(S.cart).map(id => MENU.find(m => m.id === +id)?.cat).filter(Boolean);
+          if (!cartCats.includes(item.cat)) s += Math.min(S.partySize * 2, 8);
+        }
+
+        return s;
+      }
+
+      function getRecs() {
+        if (S.aiRecs && S.aiRecs.length > 0) {
+          return S.aiRecs.map((r) => ({
+            id: r.id, name: r.name, cat: r.category, sub: r.sub_category,
+            meal: r.meal_type, cal: r.calories, price: r.price_inr,
+            diet: "Veg", spice: r.spice_level, prep: r.prep_min,
+            moods: [], why: r.why, _aiMatchPct: r.match_pct,
+          }));
+        }
+        return [...MENU]
+          .map((i) => ({ i, s: score(i) }))
+          .sort((a, b) => b.s - a.s)
+          .slice(0, 3)
+          .map((x) => x.i);
+      }
+
+      function getCombos(item) {
+        // beverages + bread as combos
+        const bev = MENU.filter((m) => m.cat === "Beverages").slice(0, 2);
+        const bread = MENU.filter(
+          (m) => m.cat === "Breads" && m.id !== item.id,
+        ).slice(0, 1);
+        return [...bev, ...bread].slice(0, 3);
+      }
+
+      // ═══════════════════ RESULTS ═══════════════════
+      function buildResults() {
+        const recs = getRecs();
+        const mood = MOODS.find((m) => m.key === S.mood) || MOODS[0];
+        document.getElementById("resBadge").innerHTML =
+          `${mood.emoji} Mood: ${mood.label}`;
+        document.getElementById("resWhy").textContent = MOOD_WHY[S.mood] || "";
+
+        const wrap = document.getElementById("recWrap");
+        wrap.innerHTML = "";
+        recs.forEach((item, i) => {
+          const mp = item._aiMatchPct !== undefined ? item._aiMatchPct : Math.round(68 + Math.random() * 28);
+          const combos = getCombos(item);
+          const comboHTML = combos
+            .map(
+              (c) => `
+      <div class="combo-chip ${S.cart[c.id] ? "added" : ""}" id="cc${c.id}" onclick="toggleCombo(${c.id})">
+        <span class="cc-emoji">${EMOJI_MAP[c.cat] || "🍽️"}</span>
+        <div><div class="cc-name">${c.name}</div><div class="cc-price">₹${c.price}</div></div>
+        <span class="cc-add">${S.cart[c.id] ? "✓" : "+"}</span>
+      </div>`,
+            )
+            .join("");
+          wrap.innerHTML += `
+      <div class="rec-card" id="rc${item.id}" style="transition-delay:${i * 0.12}s">
+        <div class="rc-top">
+          <div class="rc-icon">${EMOJI_MAP[item.cat] || "🍽️"}</div>
+          <div class="rc-info">
+            <div class="rc-rank">#${i + 1} pick · ${item.cat}</div>
+            <div class="rc-name">${item.name}</div>
+            <div class="rc-cat">${item.sub}</div>
+            <div class="rc-pills">
+              <span class="pill">🔥 ${item.cal} kcal</span>
+              <span class="pill">₹${item.price}</span>
+              <span class="pill">⏱ ${item.prep}m</span>
+              <span class="pill">${item.spice}</span>
+            </div>
+          </div>
+          <div class="match-badge">${mp}% match</div>
+        </div>
+        <div class="rc-bot">
+          <div class="rc-why">${item.why}</div>
+          <div class="qty" id="q${item.id}">
+            <button class="qty-btn" onclick="chg(${item.id},-1)">−</button>
+            <span class="qty-n" id="qn${item.id}">${S.cart[item.id] || 0}</span>
+            <button class="qty-btn" onclick="chg(${item.id},+1)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="combo-wrap">
+        <div class="combo-lbl">Pairs perfectly with</div>
+        <div class="combo-scroll">${comboHTML}</div>
+      </div>`;
+        });
+        buildMenu();
+      }
+
+      function slideCards() {
+        document
+          .querySelectorAll(".rec-card")
+          .forEach((c, i) => setTimeout(() => c.classList.add("in"), i * 140));
+      }
+
+      function buildMenu() {
+        const cats = ["All", ...new Set(MENU.map((m) => m.cat))];
+        document.getElementById("menuFilters").innerHTML = cats
+          .map(
+            (c) =>
+              `<div class="mf ${c === "All" ? "on" : ""}" onclick="filterMenu(this,'${c}')">${c}</div>`,
+          )
+          .join("");
+        renderMenu("All");
+      }
+
+      function showFullMenu() {
+        const btn = document.getElementById("browseMenuBtn");
+        if (btn) btn.style.display = "none";
+        document.getElementById("fullMenuSection").style.display = "";
+        document.getElementById("menuFilters").style.display = "";
+        document.getElementById("menuList").style.display = "";
+      }
+
+      function filterMenu(el, cat) {
+        document
+          .querySelectorAll(".mf")
+          .forEach((b) => b.classList.remove("on"));
+        el.classList.add("on");
+        renderMenu(cat);
+      }
+
+      function renderMenu(cat) {
+        const items = cat === "All" ? MENU : MENU.filter((m) => m.cat === cat);
+        document.getElementById("menuList").innerHTML = items
+          .map(
+            (item) => `
+    <div class="menu-row">
+      <span class="mr-emoji">${EMOJI_MAP[item.cat] || "🍽️"}</span>
+      <div class="mr-info">
+        <div class="mr-name">${item.name}</div>
+        <div class="mr-sub">${item.cat} · ${item.cal} kcal · ${item.spice}</div>
+      </div>
+      <span class="mr-price">₹${item.price}</span>
+      <div class="qty" id="mq${item.id}">
+        <button class="qty-btn" onclick="chg(${item.id},-1)">−</button>
+        <span class="qty-n" id="mqn${item.id}">${S.cart[item.id] || 0}</span>
+        <button class="qty-btn" onclick="chg(${item.id},+1)">+</button>
+      </div>
+    </div>`,
+          )
+          .join("");
+      }
+
+      // ═══════════════════ CART ═══════════════════
+      function chg(id, d) {
+        const cur = S.cart[id] || 0,
+          nxt = Math.max(0, cur + d);
+        if (nxt === 0) delete S.cart[id];
+        else S.cart[id] = nxt;
+        ["qn", "mqn"].forEach((p) => {
+          const el = document.getElementById(p + id);
+          if (el) el.textContent = nxt;
+        });
+        updCart();
+        if (d > 0) toast(MENU.find((m) => m.id === id)?.name + " added!");
+      }
+
+      function toggleCombo(id) {
+        chg(id, S.cart[id] ? -S.cart[id] : 1);
+        const chip = document.getElementById("cc" + id);
+        if (chip) {
+          const a = !!S.cart[id];
+          chip.classList.toggle("added", a);
+          chip.querySelector(".cc-add").textContent = a ? "✓" : "+";
+        }
+      }
+
+      function updCart() {
+        const tot = Object.values(S.cart).reduce((a, b) => a + b, 0);
+        document.getElementById("ctaBadge").textContent = tot;
+        if (S.screen === "s-results")
+          document
+            .getElementById("order-cta")
+            .classList.toggle("show", tot > 0);
+      }
+
+      // ═══════════════════ ORDER ═══════════════════
+      function openOrder() {
+        document.getElementById("order-cta").classList.remove("show");
+        buildOrder();
+        showScreen("s-order");
+      }
+
+      function buildOrder() {
+        const mood = MOODS.find((m) => m.key === S.mood) || MOODS[0];
+        document.getElementById("ordMood").innerHTML =
+          `${mood.emoji} ${mood.label} mood`;
+        const ids = Object.keys(S.cart).map(Number);
+        const wrap = document.getElementById("ordItems");
+        const empty = document.getElementById("ordEmpty");
+        if (!ids.length) {
+          wrap.innerHTML = "";
+          empty.style.display = "block";
+          document.getElementById("ordTotals").innerHTML = "";
+          return;
+        }
+        empty.style.display = "none";
+        wrap.innerHTML = ids
+          .map((id, i) => {
+            const item = MENU.find((m) => m.id === id);
+            if (!item) return "";
+            const qty = S.cart[id];
+            return `<div class="ord-item" style="animation-delay:${i * 0.055}s">
+      <span class="oi-emoji">${EMOJI_MAP[item.cat] || "🍽️"}</span>
+      <div class="oi-info"><div class="oi-name">${item.name}</div><div class="oi-sub">Qty: ${qty} · ₹${item.price} each</div></div>
+      <div class="oi-right"><span class="oi-price">₹${item.price * qty}</span><button class="rm-btn" onclick="rmItem(${id})">Remove</button></div>
+    </div>`;
+          })
+          .join("");
+        const sub = ids.reduce(
+          (sum, id) =>
+            sum +
+            (MENU.find((m) => m.id === id)?.price || 0) * (S.cart[id] || 0),
+          0,
+        );
+        const tax = Math.round(sub * 0.05);
+        document.getElementById("ordTotals").innerHTML = `
+    <div class="tot-row"><span class="tot-lbl">Subtotal</span><span class="tot-val">₹${sub}</span></div>
+    <div class="tot-row"><span class="tot-lbl">GST (5%)</span><span class="tot-val">₹${tax}</span></div>
+    <div class="tot-row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+      <span class="tot-lbl" style="font-size:0.85rem;color:var(--text);font-weight:500">Total</span>
+      <span class="tot-grand">₹${sub + tax}</span>
+    </div>`;
+      }
+
+      function rmItem(id) {
+        delete S.cart[id];
+        updCart();
+        buildOrder();
+        toast("Removed");
+      }
+
+      function placeOrder() {
+        if (!Object.keys(S.cart).length) {
+          toast("Nothing in your order!");
+          return;
+        }
+        document.getElementById("modal").classList.add("show");
+      }
+
+      function resetAll() {
+        document.getElementById("modal").classList.remove("show");
+        Object.assign(S, {
+          mood: null,
+          hunger: null,
+          cat: null,
+          spice: null,
+          budget: null,
+          cart: {},
+          screen: "s-mood",
+          qStep: 0,
+          aiRecs: null,
+        });
+        document
+          .querySelectorAll(".q-opt")
+          .forEach((b) => b.classList.remove("chosen"));
+        document.getElementById("budgetInput").value = "";
+        document.getElementById("ctaBadge").textContent = "0";
+        document.getElementById("order-cta").classList.remove("show");
+        document.querySelectorAll(".screen").forEach((s) => {
+          s.classList.remove("active", "exit");
+          s.style.transform = "";
+        });
+        document.getElementById("s-mood").classList.add("active");
+        S.screen = "s-mood";
+        document.body.className = "";
+        showQStep(0);
+        // reset wheel center
+        document.getElementById("centerEmoji").textContent = "✨";
+        document.getElementById("centerLabel").textContent = "tap to pick";
+        // re-hide full menu
+        const bmb = document.getElementById("browseMenuBtn");
+        if (bmb) bmb.style.display = "";
+        document.getElementById("fullMenuSection").style.display = "none";
+        document.getElementById("menuFilters").style.display = "none";
+        document.getElementById("menuList").style.display = "none";
+        wheelAngle = 0;
+        updateWheel();
+      }
+
+      // ═══════════════════ UTILS ═══════════════════
+      function toast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.remove("show"), 1900);
+      }
+    </script>
+  </body>
+</html>
