@@ -1,4 +1,4 @@
-# Munchers — Mala Akbari AI Food Recommendation System
+# Munchers — AI Food Recommendation System
 
 ## Project Structure
 
